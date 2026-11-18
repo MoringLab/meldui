@@ -329,7 +329,7 @@ function ThumbCard({
         radius={0}
         fallback={<NoPicture item={item} />}
       />
-      <View style={{ paddingHorizontal: 12, paddingTop: 10, paddingBottom: 12, gap: 3 }}>
+      <View style={{ paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 4 }}>
         {item.title ? (
           <Text numberOfLines={1} style={{ ...body, fontSize: 15, lineHeight: 21, fontWeight: "700", ...look.heading }}>
             {item.title}

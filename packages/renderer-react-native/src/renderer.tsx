@@ -1056,6 +1056,7 @@ const BUILTIN_PATHS: Record<string, string> = {
   "chevron-down": "m6 9 6 6 6-6",
   "chevron-up": "m6 15 6-6 6 6",
   more: "M5 12h.01M12 12h.01M19 12h.01",
+  "maximize-2": "M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7",
   "image-off":
     "M3 3l18 18M10.4 5H19a2 2 0 0 1 2 2v8.6M19 21H5a2 2 0 0 1-2-2V7c0-.8.5-1.5 1.1-1.8M3 16l4.5-4.5 3 3M14 14l1.5-1.5L21 18",
 };

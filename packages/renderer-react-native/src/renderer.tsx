@@ -371,14 +371,22 @@ const NativeNode = memo(function NativeNode({
 
 export class NativeBoundary extends React.Component<
   { children: ReactNode; resetKey?: unknown; kitKey?: unknown; onError?: () => void },
-  { failed: boolean }
+  { failed: boolean; retried: boolean; attempt: number }
 > {
-  state = { failed: false };
+  state = { failed: false, retried: false, attempt: 0 };
+  private timer: ReturnType<typeof setTimeout> | null = null;
   static getDerivedStateFromError() {
     return { failed: true };
   }
   componentDidCatch() {
     this.props.onError?.();
+    // Drawn once more from scratch: an error left over from props that were still being written
+    // (a streaming answer) goes away; only a second failure leaves the space empty.
+    if (!this.state.retried)
+      this.timer = setTimeout(
+        () => this.setState((s) => ({ failed: false, retried: true, attempt: s.attempt + 1 })),
+        30,
+      );
   }
   componentDidUpdate(
     previous: Readonly<{
@@ -388,15 +396,19 @@ export class NativeBoundary extends React.Component<
       onError?: () => void;
     }>,
   ) {
-    if (
-      this.state.failed &&
-      (previous.resetKey !== this.props.resetKey || previous.kitKey !== this.props.kitKey)
-    )
-      this.setState({ failed: false });
+    if (previous.resetKey !== this.props.resetKey || previous.kitKey !== this.props.kitKey) {
+      if (this.state.failed) this.setState({ failed: false, retried: false });
+      else if (this.state.retried) this.setState({ retried: false });
+    }
+  }
+  componentWillUnmount() {
+    if (this.timer) clearTimeout(this.timer);
   }
   render() {
     // Reported through onError; the space stays empty rather than showing an error.
-    return this.state.failed ? null : this.props.children;
+    return this.state.failed ? null : (
+      <React.Fragment key={this.state.attempt}>{this.props.children}</React.Fragment>
+    );
   }
 }
 const ICON_SIZE: Record<string, number> = { xs: 14, sm: 16, md: 20, lg: 24, xl: 32 };

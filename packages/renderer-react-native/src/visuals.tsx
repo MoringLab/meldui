@@ -120,8 +120,11 @@ export function HostImage({
     () => resolve?.(src) ?? (/^https:\/\//.test(src) ? { uri: src } : null),
     [resolve, src],
   );
-  const [state, setState] = useState<"loading" | "ready" | "failed">(source ? "loading" : "failed");
-  const [natural, setNatural] = useState<number | null>(null);
+  // Kept per address: while a reply streams, the first render can have no address or half of one
+  // (it is still being written), and a state fixed then left the card blank until it remounted.
+  const [seen, setSeen] = useState<{ src: string; state: "ready" | "failed"; natural?: number } | null>(null);
+  const state: "loading" | "ready" | "failed" = !source ? "failed" : seen?.src === src ? seen.state : "loading";
+  const natural = seen?.src === src ? (seen.natural ?? null) : null;
   const aspect = ratio ?? natural ?? 4 / 3;
   return (
     <View
@@ -137,15 +140,15 @@ export function HostImage({
     >
       {source && state !== "failed" ? (
         <Image
+          key={src}
           source={source}
           resizeMode={fit}
           onLoad={(e) => {
             const s = e.nativeEvent.source;
-            if (!ratio && s?.width && s?.height)
-              setNatural(Math.max(0.5, Math.min(2.2, s.width / s.height)));
-            setState("ready");
+            const n = !ratio && s?.width && s?.height ? Math.max(0.5, Math.min(2.2, s.width / s.height)) : undefined;
+            setSeen({ src, state: "ready", ...(n ? { natural: n } : {}) });
           }}
-          onError={() => setState("failed")}
+          onError={() => setSeen({ src, state: "failed" })}
           style={{ width: "100%", height: "100%", opacity: state === "ready" ? 1 : 0 }}
         />
       ) : fallback ? (
@@ -239,8 +242,19 @@ type CollectionItem = {
   reviews?: number;
   about?: string;
   images?: string[];
+  /** What it is: a product's sheet covers where to buy it (prices, reviews), a place's its details. */
+  kind?: "product" | "place";
   action?: Ask | { event: unknown };
 };
+
+/** What a card's sheet covers when the item does not say (about). */
+const aboutOf = (item: CollectionItem): string | undefined =>
+  item.about ??
+  (item.kind === "product"
+    ? `${item.title}: 구매처별 가격(크림·쿠팡·다나와 등 찾은 곳), 배송, 후기 요약(장점·단점)`
+    : item.kind === "place"
+      ? `${item.title}: 위치, 영업시간, 대표 메뉴나 특징, 가격대, 후기`
+      : undefined);
 const isAsk = (a: CollectionItem["action"]): a is Ask => !!a && "label" in a && "ask" in a;
 const grouped = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
@@ -406,20 +420,29 @@ export function CollectionView({ node, runtime, surfaceId }: NativeViewProps) {
     (i) => i && (typeof i.image === "string" || typeof i.title === "string"),
   );
   if (!items.length) return null;
+  // Cards to compare (a rating, a detail, a next step, or no picture at all): picture, title,
+  // rating and one line on a card of their own, side by side.
+  const cards = items.some(
+    (i) => typeof i.rating === "number" || i.about || i.kind || isAsk(i.action) || !i.image,
+  );
   const https = (u?: string): u is string => !!u && /^https:\/\//.test(u);
   const open = (item: CollectionItem) => {
     if (item.action && !isAsk(item.action)) {
       void runtime.dispatch(surfaceId, node.id, item.action as never, node.scope);
       return;
     }
-    // Things to compare open their detail (pictures, what to know, the next step) in a sheet.
-    if ((item.about || isAsk(item.action) || item.images?.length) && host.sheet && item.title) {
+    // Things to compare (a product, a place, a card with more to say) open their detail in a
+    // sheet: pictures, what to know, the next step. Web pictures open their page or zoom.
+    const about = aboutOf(item);
+    if ((about || item.kind || cards || isAsk(item.action) || item.images?.length) && host.sheet && item.title) {
       const stars = typeof item.rating === "number" ? `★ ${item.rating.toFixed(1)}` : "";
       host.sheet({
         title: item.title,
         subtitle: [stars, item.subtitle].filter(Boolean).join(" · ") || undefined,
-        prompt: item.about ?? item.title,
+        prompt: about ?? item.title,
         images: [item.image, ...(item.images ?? [])].filter(https).slice(0, 8),
+        ...(item.kind ? { kind: item.kind } : {}),
+        ...(https(item.url) ? { url: item.url } : {}),
         ...(isAsk(item.action) ? { action: item.action } : {}),
       });
       return;
@@ -428,11 +451,6 @@ export function CollectionView({ node, runtime, surfaceId }: NativeViewProps) {
       if (!linkHandler?.(item.url)) void Linking.openURL(item.url);
     } else if (item.image) setZoom(item);
   };
-  // Cards to compare (a rating, a detail, a next step, or no picture at all): picture, title,
-  // rating and one line on a card of their own, side by side.
-  const cards = items.some(
-    (i) => typeof i.rating === "number" || i.about || isAsk(i.action) || !i.image,
-  );
   const title = (item: CollectionItem, center = false) =>
     item.title || item.subtitle ? (
       <View style={{ marginTop: 8, gap: 2, alignItems: center ? "center" : "flex-start" }}>

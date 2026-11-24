@@ -19,7 +19,7 @@ import {
 import Svg, { Defs, Line, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 import { LiveHost } from "./host.js";
 import { LinkHandlerContext } from "./markdown.js";
-import { useInk, withAlpha } from "./interactive.js";
+import { useBackdrop, useInk, withAlpha } from "./interactive.js";
 import { type NativeViewProps, useGestureLock, useUI } from "./renderer.js";
 
 /** This view's own width (measured), for layouts drawn in pixels. */
@@ -1232,6 +1232,8 @@ function fmt(n: number | undefined, digits = 2) {
     maximumFractionDigits: digits,
   });
 }
+/** Currencies nobody writes decimals for. */
+const WHOLE_CURRENCY = new Set(["KRW", "JPY", "VND", "IDR", "CLP"]);
 const CURRENCY_SIGN: Record<string, string> = {
   USD: "US$",
   KRW: "₩",
@@ -1264,12 +1266,14 @@ function PriceChart({
   width,
   height,
   base,
+  digits,
 }: {
   points: [number, number][];
   up: boolean;
   width: number;
   height: number;
   base?: number;
+  digits: number;
 }) {
   const { t, body, dark } = useLook();
   const [touch, setTouch] = useState<number | null>(null);
@@ -1285,7 +1289,9 @@ function PriceChart({
   const pad = (hi - lo) * 0.08;
   lo -= pad;
   hi += pad;
-  const right = 46;
+  // As wide as the longest price beside it (a won price has seven figures and two commas).
+  const label = (v: number) => fmt(v, v >= 1000 ? 0 : digits);
+  const right = Math.max(46, ...[lo, hi].map((v) => label(v).length * 6.4 + 8));
   const plotW = width - right;
   const x = (i: number) => (i / (points.length - 1)) * plotW;
   const y = (v: number) => 6 + (1 - (v - lo) / (hi - lo)) * (height - 12);
@@ -1375,7 +1381,7 @@ function PriceChart({
             color: t.muted,
           }}
         >
-          {fmt(v, v >= 1000 ? 0 : 2)}
+          {label(v)}
         </Text>
       ))}
       {at !== null ? (
@@ -1401,7 +1407,7 @@ function PriceChart({
               fontWeight: "700",
             }}
           >
-            {fmt(points[at]?.[1])}
+            {fmt(points[at]?.[1], digits)}
           </Text>
           <Text
             style={{ ...body, fontSize: 11, lineHeight: 14, color: withAlpha(t.background, 0.75) }}
@@ -1440,27 +1446,38 @@ export function QuoteView({ node }: NativeViewProps) {
   const up = (data?.change ?? 0) >= 0;
   const color = up ? (look.dark ? "#4ADE80" : "#16A34A") : look.dark ? "#F87171" : "#E11D48";
   const sign = CURRENCY_SIGN[data?.currency ?? ""] ?? (data?.currency ? `${data.currency} ` : "");
+  const digits = WHOLE_CURRENCY.has(data?.currency ?? "") ? 0 : 2;
+  // On a card it is that card's content: a card of its own inside would double the margin.
+  const { filled } = useBackdrop();
+  const pad = filled ? 0 : 16;
   return (
     <View
       onLayout={onLayout}
-      style={{ borderRadius: 20, padding: 16, backgroundColor: t.surface, gap: 10 }}
+      style={{
+        gap: 10,
+        ...(filled ? null : { borderRadius: 20, padding: pad, backgroundColor: t.surface }),
+      }}
     >
       <View style={{ gap: 2 }}>
-        <Text style={{ ...body, fontSize: 14, color: t.muted }}>
+        <Text style={{ ...body, fontSize: 14, color: t.muted }} numberOfLines={1}>
           {data?.name ?? p.name ?? p.symbol} ({p.symbol.toUpperCase()})
         </Text>
         <Text style={{ ...body, ...look.heading, fontSize: 28, lineHeight: 34, fontWeight: "700" }}>
-          {data ? `${sign}${fmt(data.price)}` : failed ? "–" : " "}
+          {data ? `${sign}${fmt(data.price, digits)}` : failed ? "–" : " "}
         </Text>
         {data ? (
-          <Text style={{ ...body, fontSize: 15, color, fontWeight: "600" }}>
-            {up ? "+" : ""}
-            {fmt(data.change)} ({up ? "+" : ""}
-            {fmt(data.changePercent)}%)
+          <View
+            style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: 8 }}
+          >
+            <Text style={{ ...body, fontSize: 15, color, fontWeight: "600" }}>
+              {up ? "+" : ""}
+              {fmt(data.change, digits)} ({up ? "+" : ""}
+              {fmt(data.changePercent)}%)
+            </Text>
             {data.time ? (
-              <Text style={{ color: t.muted, fontWeight: "400" }}>{`  ${data.time}`}</Text>
+              <Text style={{ ...body, fontSize: 13, color: t.muted }}>{data.time}</Text>
             ) : null}
-          </Text>
+          </View>
         ) : (
           <Text style={{ ...body, fontSize: 14, color: t.muted }}>
             {failed ? labels.unavailable : labels.loading}
@@ -1504,8 +1521,9 @@ export function QuoteView({ node }: NativeViewProps) {
       <PriceChart
         points={data?.points ?? []}
         up={up}
-        width={width ? width - 32 : 0}
-        height={p.compact ? 90 : 170}
+        width={width ? width - pad * 2 : 0}
+        height={p.compact ? 90 : 150}
+        digits={digits}
         base={range === "1d" ? data?.previousClose : undefined}
       />
       {data?.stats?.length && !p.compact ? (
@@ -1530,6 +1548,7 @@ export function ConverterView({ node }: NativeViewProps) {
   const p = node.props as { from: string; to: string; amount?: number; rate?: number };
   const market = useContext(MarketContext);
   const { t, body, labels, family } = useLook();
+  const { filled } = useBackdrop();
   const [pair, setPair] = useState([p.from.toUpperCase(), p.to.toUpperCase()] as [string, string]);
   const [amount, setAmount] = useState(String(p.amount ?? 100));
   const [rate, setRate] = useState<{ rate: number; time?: string } | null>(
@@ -1568,12 +1587,16 @@ export function ConverterView({ node }: NativeViewProps) {
   );
   return (
     <View
-      style={{
-        borderRadius: 20,
-        paddingHorizontal: 16,
-        paddingVertical: 4,
-        backgroundColor: t.surface,
-      }}
+      style={
+        filled
+          ? null
+          : {
+              borderRadius: 20,
+              paddingHorizontal: 16,
+              paddingVertical: 4,
+              backgroundColor: t.surface,
+            }
+      }
     >
       {row(
         pair[0],

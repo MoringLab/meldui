@@ -1723,31 +1723,25 @@ function allFixedSize(nodes: Node[]): boolean {
 
 function Grid({ node, a, env }: { node: El; a: Attrs; env: Env }) {
   const look = useLook();
-  const [width, setWidth] = useState(0);
   const cols = Math.max(1, Math.min(8, Math.round(num(a.columns ?? a.cols) ?? 2)));
   const gap = space(a.gap ?? 2) ?? 8;
-  const cellW = width ? Math.floor((width - gap * (cols - 1)) / cols) : 0;
+  // Laid out without measuring: each cell takes its share of the width and the gap is split into
+  // half gutters on both sides (pulled back at the edges). A measured width came a frame late, and
+  // the first frame (cells as a percentage plus the gap) wrapped to one column on a phone: the grid
+  // jumped from a column to columns, and a copy of it (a message lifted by a long press) was drawn
+  // in one column over the menu.
   const cell = useMemo<ViewStyle>(
-    () => (cellW ? { width: cellW } : { width: `${Math.floor(100 / cols) - 2}%` as `${number}%` }),
-    [cellW, cols],
+    () => ({ width: `${100 / cols}%` as `${number}%`, paddingHorizontal: gap / 2 }),
+    [cols, gap],
   );
-  const style = boxStyle({ ...a, gap: undefined, wrap: true }, look, true, 0);
-  style.gap = gap;
-  style.alignItems = ALIGN[String(a.align ?? "stretch")] ?? "stretch";
+  const style = boxStyle({ ...a, gap: undefined }, look, false, 0);
+  delete style.gap;
+  const align = ALIGN[String(a.align ?? "stretch")] ?? "stretch";
   return (
-    <View
-      style={style}
-      onLayout={(e) =>
-        setWidth(
-          Math.round(
-            e.nativeEvent.layout.width -
-              ((style.padding as number) ?? 0) * 2 -
-              ((style.paddingHorizontal as number) ?? 0) * 2,
-          ),
-        )
-      }
-    >
-      <Kids nodes={node.children} env={env} ns="view" cell={cell} />
+    <View style={style}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", rowGap: gap, marginHorizontal: -gap / 2, alignItems: align }}>
+        <Kids nodes={node.children} env={env} ns="view" cell={cell} />
+      </View>
     </View>
   );
 }

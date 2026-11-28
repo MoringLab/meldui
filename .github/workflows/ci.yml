@@ -1,8 +1,13 @@
 name: SDK verification
 on: [push, pull_request]
+# Toolchains are pinned so a new runner image or Flutter release cannot turn a green build red.
+# ubuntu-24.04: Playwright 1.58 does not support ubuntu-latest (26.04) and refuses to install browsers.
+# FLUTTER_VERSION: Flutter 3.50 deprecates package:flutter/material.dart, which fails flutter analyze.
+env:
+  FLUTTER_VERSION: "3.47.9"
 jobs:
   web:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -13,11 +18,11 @@ jobs:
       - run: pnpm check && pnpm eval && pnpm --filter @meldui/expo-lab typecheck && pnpm --filter @meldui/expo-lab exec expo lint
       - run: pnpm exec tsx scripts/package-check.ts
   flutter:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: {channel: stable}
+        with: {channel: stable, flutter-version: '${{ env.FLUTTER_VERSION }}'}
       - run: flutter pub get && flutter analyze && flutter test
         working-directory: dart/engine_flutter
       - run: flutter pub get && flutter analyze && flutter test
@@ -27,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
-        with: {channel: stable}
+        with: {channel: stable, flutter-version: '${{ env.FLUTTER_VERSION }}'}
       - run: flutter pub get && flutter build ios --simulator
         working-directory: apps/flutter
   expo-ios:

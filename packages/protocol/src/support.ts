@@ -14,7 +14,17 @@ export const PLATFORM_SUPPORT: Record<
   // Diagram, Collection, Quote, Converter, Svg, Media, Calendar and Link are drawn by the React
   // Native renderer (and hosts).
   web: {
-    unsupported: ["Diagram", "Collection", "Quote", "Converter", "Svg", "Media", "Calendar", "Link", "Live"],
+    unsupported: [
+      "Diagram",
+      "Collection",
+      "Quote",
+      "Converter",
+      "Svg",
+      "Media",
+      "Calendar",
+      "Link",
+      "Live",
+    ],
     fallbacks: {
       Live: "Text",
       Diagram: "Text",

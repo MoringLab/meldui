@@ -1,7 +1,7 @@
 // biome-ignore-all lint/suspicious/noArrayIndexKey: collection items may repeat an image; their order is fixed
 // Diagrams, picture collections and market widgets, drawn natively. Pictures and market data
 // come from the host (ImageSourceContext, MarketContext): the engine never fetches by itself.
-import { DiagramKind, hasKind } from "./diagrams.js";
+
 import { resolveTypography } from "@meldui/kit-spec";
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -17,9 +17,10 @@ import {
   View,
 } from "react-native";
 import Svg, { Defs, Line, LinearGradient, Path, Rect, Stop } from "react-native-svg";
+import { DiagramKind, hasKind } from "./diagrams.js";
 import { LiveHost } from "./host.js";
-import { LinkHandlerContext } from "./markdown.js";
 import { useBackdrop, useInk, withAlpha } from "./interactive.js";
+import { LinkHandlerContext } from "./markdown.js";
 import { type NativeViewProps, useGestureLock, useUI } from "./renderer.js";
 
 /** This view's own width (measured), for layouts drawn in pixels. */
@@ -122,8 +123,16 @@ export function HostImage({
   );
   // Kept per address: while a reply streams, the first render can have no address or half of one
   // (it is still being written), and a state fixed then left the card blank until it remounted.
-  const [seen, setSeen] = useState<{ src: string; state: "ready" | "failed"; natural?: number } | null>(null);
-  const state: "loading" | "ready" | "failed" = !source ? "failed" : seen?.src === src ? seen.state : "loading";
+  const [seen, setSeen] = useState<{
+    src: string;
+    state: "ready" | "failed";
+    natural?: number;
+  } | null>(null);
+  const state: "loading" | "ready" | "failed" = !source
+    ? "failed"
+    : seen?.src === src
+      ? seen.state
+      : "loading";
   const natural = seen?.src === src ? (seen.natural ?? null) : null;
   const aspect = ratio ?? natural ?? 4 / 3;
   return (
@@ -145,7 +154,10 @@ export function HostImage({
           resizeMode={fit}
           onLoad={(e) => {
             const s = e.nativeEvent.source;
-            const n = !ratio && s?.width && s?.height ? Math.max(0.5, Math.min(2.2, s.width / s.height)) : undefined;
+            const n =
+              !ratio && s?.width && s?.height
+                ? Math.max(0.5, Math.min(2.2, s.width / s.height))
+                : undefined;
             setSeen({ src, state: "ready", ...(n ? { natural: n } : {}) });
           }}
           onError={() => setSeen({ src, state: "failed" })}
@@ -299,7 +311,9 @@ function NoPicture({ item }: { item: CollectionItem }) {
       }}
     >
       {letter ? (
-        <Text style={{ ...body, fontSize: 28, fontWeight: "700", color: withAlpha(t.accent, 0.55) }}>
+        <Text
+          style={{ ...body, fontSize: 28, fontWeight: "700", color: withAlpha(t.accent, 0.55) }}
+        >
           {letter}
         </Text>
       ) : null}
@@ -345,7 +359,10 @@ function ThumbCard({
       />
       <View style={{ paddingHorizontal: 14, paddingTop: 12, paddingBottom: 14, gap: 4 }}>
         {item.title ? (
-          <Text numberOfLines={1} style={{ ...body, fontSize: 15, lineHeight: 21, fontWeight: "700", ...look.heading }}>
+          <Text
+            numberOfLines={1}
+            style={{ ...body, fontSize: 15, lineHeight: 21, fontWeight: "700", ...look.heading }}
+          >
             {item.title}
           </Text>
         ) : null}
@@ -434,7 +451,11 @@ export function CollectionView({ node, runtime, surfaceId }: NativeViewProps) {
     // Things to compare (a product, a place, a card with more to say) open their detail in a
     // sheet: pictures, what to know, the next step. Web pictures open their page or zoom.
     const about = aboutOf(item);
-    if ((about || item.kind || cards || isAsk(item.action) || item.images?.length) && host.sheet && item.title) {
+    if (
+      (about || item.kind || cards || isAsk(item.action) || item.images?.length) &&
+      host.sheet &&
+      item.title
+    ) {
       const stars = typeof item.rating === "number" ? `★ ${item.rating.toFixed(1)}` : "";
       host.sheet({
         title: item.title,
@@ -483,7 +504,13 @@ export function CollectionView({ node, runtime, surfaceId }: NativeViewProps) {
         <View onLayout={onLayout} style={{ gap: 10 }}>
           {head}
           {items.map((item, i) => (
-            <ThumbCard key={`${item.title}-${i}`} item={item} width="100%" ratio={p.aspectRatio ?? 2} onPress={() => open(item)} />
+            <ThumbCard
+              key={`${item.title}-${i}`}
+              item={item}
+              width="100%"
+              ratio={p.aspectRatio ?? 2}
+              onPress={() => open(item)}
+            />
           ))}
         </View>
       );
@@ -521,7 +548,13 @@ export function CollectionView({ node, runtime, surfaceId }: NativeViewProps) {
           style={{ marginRight: -4 }}
         >
           {items.map((item, i) => (
-            <ThumbCard key={`${item.title}-${i}`} item={item} width={cw} ratio={p.aspectRatio ?? 4 / 3} onPress={() => open(item)} />
+            <ThumbCard
+              key={`${item.title}-${i}`}
+              item={item}
+              width={cw}
+              ratio={p.aspectRatio ?? 4 / 3}
+              onPress={() => open(item)}
+            />
           ))}
         </ScrollView>
       </View>
@@ -575,7 +608,11 @@ export function CollectionView({ node, runtime, surfaceId }: NativeViewProps) {
               onPress={() => open(item)}
               style={{ width: width ? (width - 10) / 2 : "48%" }}
             >
-              <HostImage src={item.image ?? ""} alt={item.alt ?? item.title} ratio={p.aspectRatio ?? 1} />
+              <HostImage
+                src={item.image ?? ""}
+                alt={item.alt ?? item.title}
+                ratio={p.aspectRatio ?? 1}
+              />
               {title(item)}
             </Pressable>
           ))}
@@ -1023,7 +1060,10 @@ export function DiagramView({ node, runtime, surfaceId }: NativeViewProps) {
   const byId = new Map(placed.map((n) => [n.id, n]));
   // biome-ignore lint/correctness/useExhaustiveDependencies: `placed` changes with `key`
   const labelBoxes = useMemo(() => placeLabels(edges, byId, placed, width), [placed]);
-  const chosen = selected ? (byId.get(selected) ?? nodes.flatMap((n, i) => (n.id === selected ? [{ ...n, color: colorOf(n, i) }] : []))[0]) : undefined;
+  const chosen = selected
+    ? (byId.get(selected) ??
+      nodes.flatMap((n, i) => (n.id === selected ? [{ ...n, color: colorOf(n, i) }] : []))[0])
+    : undefined;
   // A chosen node lights its own lines and dims the rest; its panel lists every relation.
   const touches = (e: DEdge) => !selected || e.from === selected || e.to === selected;
   const relations = chosen

@@ -1192,7 +1192,9 @@ export class AnswerSession {
         ];
         if (
           // A Live surface checks the kit components it uses itself (its `allow`).
-          (!allowed || allowed.includes(c.component) || (c.component === "Live" && this.policy.live)) &&
+          (!allowed ||
+            allowed.includes(c.component) ||
+            (c.component === "Live" && this.policy.live)) &&
           (this.policy.allowMedia || !media.includes(c.component))
         )
           return true;

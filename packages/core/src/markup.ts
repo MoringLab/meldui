@@ -296,8 +296,7 @@ export function parseMarkup(
             ? stmts.map((s) => ({ ...s, body, at, end: i }))
             : [{ type: "decl" as const, body, at, end: i }]),
         );
-      }
-      else if (sigil === "#") {
+      } else if (sigil === "#") {
         // {#each list as item, i}, {#each list as [a, b]}, {#each list as item (item.id)}
         const each =
           /^each\s+([\s\S]+?)\s+as\s+(\[[^\]]*\]|\{[^}]*\}|[A-Za-z_$][\w$]*)(?:\s*,\s*([A-Za-z_$][\w$]*))?(?:\s*\(([\s\S]*)\))?$/.exec(
@@ -868,7 +867,11 @@ function compileChildren(
       continue;
     }
     if (node.type === "each") {
-      if (!reference(node.list, ctx, scope) && (ctx.lets.has(node.list.split(/[.[(]/)[0] as string) || !/^[A-Za-z_]\w*$/.test(node.list.trim()))) {
+      if (
+        !reference(node.list, ctx, scope) &&
+        (ctx.lets.has(node.list.split(/[.[(]/)[0] as string) ||
+          !/^[A-Za-z_]\w*$/.test(node.list.trim()))
+      ) {
         ids.push(...expandEach(node, ctx, scope));
         continue;
       }
@@ -910,8 +913,13 @@ const COMPUTED_ROWS = 16;
  */
 function expandEach(node: Each, ctx: Ctx, scope: Scope): string[] {
   const known = literal(node.list);
-  const places = known.ok && Array.isArray(known.value) ? Math.min(known.value.length, COMPUTED_ROWS * 4) : COMPUTED_ROWS;
-  const saved = [node.item, node.index].filter(Boolean).map((n) => [n as string, ctx.lets.get(n as string)] as const);
+  const places =
+    known.ok && Array.isArray(known.value)
+      ? Math.min(known.value.length, COMPUTED_ROWS * 4)
+      : COMPUTED_ROWS;
+  const saved = [node.item, node.index]
+    .filter(Boolean)
+    .map((n) => [n as string, ctx.lets.get(n as string)] as const);
   const ids: string[] = [];
   for (let k = 0; k < places; k++) {
     ctx.lets.set(node.item, `(${node.list})[${k}]`);
@@ -919,7 +927,11 @@ function expandEach(node: Each, ctx: Ctx, scope: Scope): string[] {
     const id = wrap(node.children, ctx, scope);
     if (!id) continue;
     const made = ctx.components.find((c) => c.id === id) as Record<string, unknown> | undefined;
-    if (made && !known.ok) made.visible = { call: "computeBoolean", args: { formula: `count(${formula(node.list, ctx, scope)}) > ${k}` } };
+    if (made && !known.ok)
+      made.visible = {
+        call: "computeBoolean",
+        args: { formula: `count(${formula(node.list, ctx, scope)}) > ${k}` },
+      };
     ids.push(id);
   }
   for (const [n, v] of saved) {
@@ -1066,7 +1078,10 @@ function compileElement(el: El, ctx: Ctx, scope: Scope, visible: string | null):
     }
     if (attr.name === "tabularNums" && name === "Heading") continue;
     if (attr.name === "size" && name === "Heading" && typeof attr.value === "string") {
-      props.level = ({ "3xl": 1, "2xl": 1, xl: 2, lg: 3, md: 4, sm: 5 } as Record<string, number>)[attr.value] ?? 3;
+      props.level =
+        ({ "3xl": 1, "2xl": 1, xl: 2, lg: 3, md: 4, sm: 5 } as Record<string, number>)[
+          attr.value
+        ] ?? 3;
       continue;
     }
     // Props a style-minded writer reaches for, under the names this catalog uses.
@@ -1074,7 +1089,7 @@ function compileElement(el: El, ctx: Ctx, scope: Scope, visible: string | null):
       props.tabularNums = true;
       continue;
     }
-    if (name === "Box" && (attr.name === "direction") && attr.value === "col") {
+    if (name === "Box" && attr.name === "direction" && attr.value === "col") {
       props.direction = "column";
       continue;
     }
@@ -1086,13 +1101,16 @@ function compileElement(el: El, ctx: Ctx, scope: Scope, visible: string | null):
   }
   // <Button><Icon name="heart"/></Button>: an icon button.
   if (name === "Button") {
-    const glyph = el.children.find((c): c is El => c.type === "el" && c.name.toLowerCase() === "icon");
+    const glyph = el.children.find(
+      (c): c is El => c.type === "el" && c.name.toLowerCase() === "icon",
+    );
     const icon = glyph?.attrs.find((a) => a.name === "name");
     if (icon) {
       props.icon = attrValue(icon, "Icon", "name", ctx, scope);
       if (!el.children.some((c) => c.type === "text" && c.text.trim())) {
         props.iconOnly = true;
-        props.label ??= props.accessibilityLabel ?? (typeof icon.value === "string" ? icon.value : "버튼");
+        props.label ??=
+          props.accessibilityLabel ?? (typeof icon.value === "string" ? icon.value : "버튼");
       }
     }
   }
@@ -1164,7 +1182,13 @@ export type CompiledMarkup = {
 /** Compiles a markup region (complete, or the part streamed so far). The root is "root". */
 export function compileMarkup(
   source: string,
-  options: { final?: boolean; prefix?: string; frame?: boolean; live?: boolean; allow?: string[] } = {},
+  options: {
+    final?: boolean;
+    prefix?: string;
+    frame?: boolean;
+    live?: boolean;
+    allow?: string[];
+  } = {},
 ): CompiledMarkup {
   if (options.live) {
     // Drawn by evaluating the source: one Live component; its state lives with the runtime.
@@ -1206,10 +1230,10 @@ export function compileMarkup(
       } else if (n.type === "let") {
         // A constant (a table of data) lives with the state, where formulas can index it.
         const lit = literal(n.expr);
-        if (lit.ok && lit.value !== null && typeof lit.value === "object") ctx.states.set(n.name, lit.value);
+        if (lit.ok && lit.value !== null && typeof lit.value === "object")
+          ctx.states.set(n.name, lit.value);
         else ctx.lets.set(n.name, n.expr);
-      }
-      else if (n.type === "el") collect(n.children);
+      } else if (n.type === "el") collect(n.children);
       else if (n.type === "each") collect(n.children);
       else if (n.type === "if") collect([...n.yes, ...n.else]);
     }
@@ -1220,7 +1244,10 @@ export function compileMarkup(
   const data = Object.fromEntries([...ctx.states].map(([k, v]) => [`/${k}`, v]));
   // In a conversation everything sits in a bubble: what brought no surface of its own gets a Card.
   const top = Array.isArray(children) ? children : [];
-  const only = top.length === 1 ? (ctx.components.find((c) => c.id === top[0]) as Record<string, unknown> | undefined) : undefined;
+  const only =
+    top.length === 1
+      ? (ctx.components.find((c) => c.id === top[0]) as Record<string, unknown> | undefined)
+      : undefined;
   const framed = only && (only.component === "Card" || only.background || only.tone);
   const frame = options.frame && top.length > 0 && !framed;
   // Once the answer is whole, a tab or section whose content never came is empty, not a
@@ -1229,7 +1256,9 @@ export function compileMarkup(
   if (ctx.final) {
     const ids = new Set(ctx.components.map((c) => c.id));
     for (const c of ctx.components as Record<string, unknown>[]) {
-      const items = (c.component === "Tabs" ? c.tabs : c.component === "Accordion" ? c.items : null) as { child?: unknown }[] | null;
+      const items = (
+        c.component === "Tabs" ? c.tabs : c.component === "Accordion" ? c.items : null
+      ) as { child?: unknown }[] | null;
       for (const item of Array.isArray(items) ? items : []) {
         if (typeof item?.child === "string" && !ids.has(item.child)) {
           ids.add(item.child);
@@ -1240,7 +1269,13 @@ export function compileMarkup(
   }
   return {
     components: [
-      { id: "root", component: "Column", gap: "md", ...root, children: frame ? ["frame"] : children },
+      {
+        id: "root",
+        component: "Column",
+        gap: "md",
+        ...root,
+        children: frame ? ["frame"] : children,
+      },
       ...(frame ? [{ id: "frame", component: "Card", children } as Component] : []),
       ...ctx.components,
       ...panels,

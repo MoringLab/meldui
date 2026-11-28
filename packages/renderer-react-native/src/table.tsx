@@ -224,6 +224,7 @@ export const FitTable = memo(function FitTable({
       <View style={{ flexDirection: "row", gap: GAP, paddingBottom: 6 }}>
         {data.header.map((h, c) => (
           <Text
+            // biome-ignore lint/suspicious/noArrayIndexKey: columns and cells are positional
             key={c}
             style={{ ...muted, flex: shares[c], textAlign: align(c) }}
             selectable={selectable}
@@ -234,6 +235,7 @@ export const FitTable = memo(function FitTable({
       </View>
       {data.rows.map((r, i) => (
         <View
+          // biome-ignore lint/suspicious/noArrayIndexKey: rows are positional
           key={i}
           style={{
             ...line,
@@ -244,6 +246,7 @@ export const FitTable = memo(function FitTable({
           }}
         >
           {r.map((cell, c) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: columns and cells are positional
             <View key={c} style={{ flex: shares[c] }}>
               <Inline
                 text={cell}
@@ -264,6 +267,7 @@ export const FitTable = memo(function FitTable({
     <View>
       {data.rows.map((r, i) => (
         <View
+          // biome-ignore lint/suspicious/noArrayIndexKey: rows are positional
           key={i}
           style={{
             ...line,
@@ -279,6 +283,7 @@ export const FitTable = memo(function FitTable({
           />
           {r.slice(1).map((cell, c) =>
             cell.trim() ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: columns and cells are positional
               <View key={c} style={{ flexDirection: "row", gap: 10 }}>
                 <Text style={{ ...muted, width: "34%", lineHeight: 20 }} numberOfLines={2}>
                   {plain(data.header[c + 1] ?? "")}
@@ -292,6 +297,7 @@ export const FitTable = memo(function FitTable({
                 </View>
               </View>
             ) : (
+              // biome-ignore lint/suspicious/noArrayIndexKey: columns and cells are positional
               <Fragment key={c} />
             ),
           )}

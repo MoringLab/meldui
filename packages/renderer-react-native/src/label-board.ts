@@ -45,10 +45,15 @@ const collides = (a: LabelBox, b: LabelBox) => {
 const moved = (b: LabelBox, s: Shift): LabelBox => ({ ...b, x: b.x + s.dx, y: b.y + s.dy });
 
 /** Where each label goes, first come first placed (the order the drawing lists them). */
-export function placeLabels(boxes: [string, LabelBox][], width: number, height: number): Map<string, Shift> {
+export function placeLabels(
+  boxes: [string, LabelBox][],
+  width: number,
+  height: number,
+): Map<string, Shift> {
   const out = new Map<string, Shift>();
   const placed: LabelBox[] = [];
-  const inside = (b: LabelBox) => b.y >= -1 && b.y + b.h <= height + 1 && b.x >= -b.w * 0.25 && b.x + b.w <= width + b.w * 0.25;
+  const inside = (b: LabelBox) =>
+    b.y >= -1 && b.y + b.h <= height + 1 && b.x >= -b.w * 0.25 && b.x + b.w <= width + b.w * 0.25;
   const free = (b: LabelBox) => !placed.some((p) => collides(b, p));
   for (const [id, box] of boxes) {
     let shift = NONE;
@@ -57,16 +62,25 @@ export function placeLabels(boxes: [string, LabelBox][], width: number, height: 
       const hits = placed.filter((p) => collides(box, p));
       const tries: Shift[] = [];
       for (const p of hits) {
-        tries.push({ dx: 0, dy: p.y + p.h + PAD - box.y }, { dx: 0, dy: p.y - PAD - (box.y + box.h) });
+        tries.push(
+          { dx: 0, dy: p.y + p.h + PAD - box.y },
+          { dx: 0, dy: p.y - PAD - (box.y + box.h) },
+        );
       }
       for (const p of hits) {
-        tries.push({ dx: p.x + p.w + PAD - box.x, dy: 0 }, { dx: p.x - PAD - (box.x + box.w), dy: 0 });
+        tries.push(
+          { dx: p.x + p.w + PAD - box.x, dy: 0 },
+          { dx: p.x - PAD - (box.x + box.w), dy: 0 },
+        );
       }
       // Clear of a second label after the first move (a column of values).
       for (const t of tries.slice(0, hits.length * 2)) {
         const b = moved(box, t);
         for (const p of placed.filter((q) => collides(b, q))) {
-          tries.push({ dx: 0, dy: t.dy + (t.dy >= 0 ? p.y + p.h + PAD - b.y : p.y - PAD - (b.y + b.h)) });
+          tries.push({
+            dx: 0,
+            dy: t.dy + (t.dy >= 0 ? p.y + p.h + PAD - b.y : p.y - PAD - (b.y + b.h)),
+          });
         }
       }
       const fits = tries

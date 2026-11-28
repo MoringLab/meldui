@@ -28,7 +28,6 @@ import {
   type ViewStyle,
 } from "react-native";
 import Svg, { Circle } from "react-native-svg";
-import { colorOf, cornerOf, cornersOf, insetOf, isDark, lengthOf, spaceOf } from "./style.js";
 import {
   animateTo,
   NativeIcon,
@@ -38,6 +37,7 @@ import {
   useMotion,
   useUI,
 } from "./renderer.js";
+import { colorOf, cornerOf, cornersOf, insetOf, isDark, lengthOf, spaceOf } from "./style.js";
 
 /** Korean widget words, for hosts that pass `labels={KO_NATIVE_LABELS}`. */
 export const KO_NATIVE_LABELS = {
@@ -57,7 +57,20 @@ export const KO_NATIVE_LABELS = {
   close: "닫기",
   expandTable: "표 크게 보기",
   weekdays: ["일", "월", "화", "수", "목", "금", "토"] as readonly string[],
-  months: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"] as readonly string[],
+  months: [
+    "1월",
+    "2월",
+    "3월",
+    "4월",
+    "5월",
+    "6월",
+    "7월",
+    "8월",
+    "9월",
+    "10월",
+    "11월",
+    "12월",
+  ] as readonly string[],
   monthTitle: "{year}년 {month}",
   noEvents: "일정이 없어요",
 };
@@ -81,7 +94,20 @@ export const DEFAULT_NATIVE_LABELS = {
   close: "Close",
   expandTable: "Open table",
   weekdays: ["S", "M", "T", "W", "T", "F", "S"] as readonly string[],
-  months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] as readonly string[],
+  months: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ] as readonly string[],
   monthTitle: "{month} {year}",
   noEvents: "Nothing on this day",
 };
@@ -364,7 +390,9 @@ export function ListItemView({ node, runtime, surfaceId }: NativeViewProps) {
           {value}
         </Text>
       ) : null}
-      {p.action && !valueTint ? <NativeIcon name="chevron-right" size={16} color={t.muted} /> : null}
+      {p.action && !valueTint ? (
+        <NativeIcon name="chevron-right" size={16} color={t.muted} />
+      ) : null}
     </>
   );
   if (!p.action) return <View style={style}>{content}</View>;
@@ -395,7 +423,16 @@ export function BoxView(props: NativeViewProps) {
         ...toneLook(p.tone, t, ground),
         bg: painted,
         // The words read on what was painted, or as the reply asked.
-        ink: p.theme === "dark" ? "#FFFFFF" : p.theme === "light" ? "#111114" : isDark(painted) === dark ? undefined : isDark(painted) ? "#FFFFFF" : "#111114",
+        ink:
+          p.theme === "dark"
+            ? "#FFFFFF"
+            : p.theme === "light"
+              ? "#111114"
+              : isDark(painted) === dark
+                ? undefined
+                : isDark(painted)
+                  ? "#FFFFFF"
+                  : "#111114",
       }
     : p.theme
       ? { ...toneLook(p.tone, t, ground), ink: p.theme === "dark" ? "#FFFFFF" : "#111114" }
@@ -413,13 +450,15 @@ export function BoxView(props: NativeViewProps) {
   // A size the reply chose stays inside what holds it: never past the bubble's edge.
   if (typeof wide === "string")
     Object.assign(size, inRow ? { flexBasis: wide, flexGrow: 0, flexShrink: 1 } : { width: wide });
-  else if (typeof wide === "number") Object.assign(size, { width: wide, maxWidth: "100%", flexShrink: 1 });
-  else if (p.width === "fill")
-    Object.assign(size, inRow ? { flex: 1 } : { alignSelf: "stretch" });
+  else if (typeof wide === "number")
+    Object.assign(size, { width: wide, maxWidth: "100%", flexShrink: 1 });
+  else if (p.width === "fill") Object.assign(size, inRow ? { flex: 1 } : { alignSelf: "stretch" });
   else if (p.width === "hug")
     Object.assign(size, inRow ? { flexGrow: 0 } : { alignSelf: "flex-start" });
   if (p.flex !== undefined && Number.isFinite(Number(p.flex))) size.flex = Number(p.flex);
-  const tall = lengthOf(typeof p.height === "number" && p.height <= 1 ? String(p.height) : p.height);
+  const tall = lengthOf(
+    typeof p.height === "number" && p.height <= 1 ? String(p.height) : p.height,
+  );
   if (tall !== undefined) size.height = tall;
   const least = lengthOf(p.minHeight);
   if (least !== undefined) size.minHeight = least;
@@ -1426,7 +1465,17 @@ export function ProgressRing({ node }: NativeViewProps) {
 }
 
 /** Text sizes relative to the body size. */
-export const TEXT_SCALE = { "2xs": 0.69, xs: 0.77, sm: 0.87, md: 1, lg: 1.2, xl: 1.47, "2xl": 1.75, "3xl": 2.1, display: 2.1 } as const;
+export const TEXT_SCALE = {
+  "2xs": 0.69,
+  xs: 0.77,
+  sm: 0.87,
+  md: 1,
+  lg: 1.2,
+  xl: 1.47,
+  "2xl": 1.75,
+  "3xl": 2.1,
+  display: 2.1,
+} as const;
 
 /** Text with size / weight / alignment / tone, in the colour of the Box it sits on. */
 export function SizedText({ node }: NativeViewProps): ReactNode {
@@ -1543,7 +1592,9 @@ export function ActionButton({ node, runtime, surfaceId }: NativeViewProps) {
         transform: [{ scale: pressed ? 0.97 : 1 }],
       })}
     >
-      {p.icon ? <NativeIcon name={String(p.icon)} color={fg} size={small ? 16 : large ? 24 : 18} /> : null}
+      {p.icon ? (
+        <NativeIcon name={String(p.icon)} color={fg} size={small ? 16 : large ? 24 : 18} />
+      ) : null}
       {p.iconOnly ? null : (
         <Text
           style={{

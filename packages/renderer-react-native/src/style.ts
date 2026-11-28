@@ -51,26 +51,52 @@ export function isDark(color: string): boolean {
 export function lengthOf(value: unknown): number | `${number}%` | undefined {
   if (typeof value === "number") return value <= 1 ? (`${value * 100}%` as `${number}%`) : value;
   if (typeof value !== "string") return undefined;
-  if (value.endsWith("%")) return Number.isFinite(Number.parseFloat(value)) ? (value as `${number}%`) : undefined;
+  if (value.endsWith("%"))
+    return Number.isFinite(Number.parseFloat(value)) ? (value as `${number}%`) : undefined;
   const n = Number.parseFloat(value);
   return Number.isFinite(n) ? n : undefined;
 }
 
 /** A spacing token through the kit, or steps of 4dp. */
-export function spaceOf(value: unknown, token: (key: unknown, fallback?: number) => number, fallback: number) {
+export function spaceOf(
+  value: unknown,
+  token: (key: unknown, fallback?: number) => number,
+  fallback: number,
+) {
   return typeof value === "number" ? value * 4 : token(value, fallback);
 }
 
 /** padding={3}, padding="sm" or padding={{ x: 3, top: 1 }}. */
-export function insetOf(value: unknown, token: (key: unknown, fallback?: number) => number, fallback: number): ViewStyle {
+export function insetOf(
+  value: unknown,
+  token: (key: unknown, fallback?: number) => number,
+  fallback: number,
+): ViewStyle {
   if (!value || typeof value !== "object") return { padding: spaceOf(value, token, fallback) };
   const v = value as Record<string, unknown>;
   const at = (k: string, side: string) =>
-    v[side] !== undefined ? spaceOf(v[side], token, 0) : v[k] !== undefined ? spaceOf(v[k], token, 0) : fallback;
-  return { paddingTop: at("y", "top"), paddingBottom: at("y", "bottom"), paddingLeft: at("x", "left"), paddingRight: at("x", "right") };
+    v[side] !== undefined
+      ? spaceOf(v[side], token, 0)
+      : v[k] !== undefined
+        ? spaceOf(v[k], token, 0)
+        : fallback;
+  return {
+    paddingTop: at("y", "top"),
+    paddingBottom: at("y", "bottom"),
+    paddingLeft: at("x", "left"),
+    paddingRight: at("x", "right"),
+  };
 }
 
-const CORNER: Record<string, number> = { none: 0, sm: 0.5, md: 1, lg: 1.6, xl: 2, "2xl": 2.6, "3xl": 3.2 };
+const CORNER: Record<string, number> = {
+  none: 0,
+  sm: 0.5,
+  md: 1,
+  lg: 1.6,
+  xl: 2,
+  "2xl": 2.6,
+  "3xl": 3.2,
+};
 
 /** One corner: a token relative to the kit's radius, or dp. `full` is left to the caller. */
 export function cornerOf(value: unknown, base: number): number | undefined {

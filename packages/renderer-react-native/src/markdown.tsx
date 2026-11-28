@@ -119,21 +119,28 @@ export function SafeMarkdown({
   const blocks = useMemo(() => splitMarkdownBlocks(normalizeMathDelimiters(text)), [text]);
   // Tables are drawn by the app (they fit the width instead of scrolling sideways).
   const pieces = useMemo(() => blocks.flatMap((block, i) => tablePieces(block, i)), [blocks]);
-  if (pieces.length === 1 && pieces[0]!.kind === "md") return <MarkdownBlock text={text} streaming={streaming} />;
+  if (pieces.length === 1 && pieces[0]!.kind === "md")
+    return <MarkdownBlock text={text} streaming={streaming} />;
   return (
     <View style={{ gap: 12 }}>
       {pieces.map((p, i) =>
         p.kind === "table" ? (
           <FitTable key={p.key} data={p.table} />
         ) : (
-          <MarkdownBlock key={p.key} text={p.text} streaming={streaming && i === pieces.length - 1} />
+          <MarkdownBlock
+            key={p.key}
+            text={p.text}
+            streaming={streaming && i === pieces.length - 1}
+          />
         ),
       )}
     </View>
   );
 }
 
-type Piece = { kind: "md"; key: string; text: string } | { kind: "table"; key: string; table: TableData };
+type Piece =
+  | { kind: "md"; key: string; text: string }
+  | { kind: "table"; key: string; table: TableData };
 function tablePieces(block: string, i: number): Piece[] {
   if (!block.includes("|")) return [{ kind: "md", key: `block-${i}`, text: block }];
   const out: Piece[] = [];

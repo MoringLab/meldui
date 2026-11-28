@@ -768,6 +768,7 @@ export * from "./host-bridge.js";
 export * from "./inline.js";
 export * from "./live/interp.js";
 export * from "./live/program.js";
+export * from "./live/svg.js";
 export {
   type Expr,
   type ObjProp,
@@ -778,7 +779,6 @@ export {
   type Stmt as LiveStmt,
   SyntaxErr,
 } from "./live/syntax.js";
-export * from "./live/svg.js";
 export * from "./live/tree.js";
 export * from "./markdown.js";
 export * from "./markup.js";

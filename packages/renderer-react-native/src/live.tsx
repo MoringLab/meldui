@@ -49,9 +49,9 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useReducer,
-  useId,
   useRef,
   useState,
 } from "react";
@@ -74,6 +74,8 @@ import {
 import * as S from "react-native-svg";
 import { LiveHost } from "./host.js";
 import { FilledGround, useBackdrop, withAlpha } from "./interactive.js";
+import { LabelBoard, labelWidth } from "./label-board.js";
+import { LiveMap, readPins } from "./live-map.js";
 import { LinkHandlerContext } from "./markdown.js";
 import {
   NativeBoundary,
@@ -84,8 +86,6 @@ import {
   useUI,
 } from "./renderer.js";
 import { isDark } from "./style.js";
-import { LabelBoard, labelWidth } from "./label-board.js";
-import { LiveMap, readPins } from "./live-map.js";
 
 type Palette = UIKit["tokens"]["light"] & { warning?: string };
 /** Styles built up field by field (React Native's style types are read-only). */
@@ -735,7 +735,9 @@ export function LiveView({ node, runtime, surfaceId, renderChild }: NativeViewPr
   const isCard = (el: El) =>
     grounded(el) ||
     resolveName(el.name) === "Card" ||
-    /^(image|img|photo|picture|carousel|slides|map|file|attachment|link|collection)$/i.test(el.name);
+    /^(image|img|photo|picture|carousel|slides|map|file|attachment|link|collection)$/i.test(
+      el.name,
+    );
   const selfFramed =
     (drawn.length > 1 && drawn.every((n) => n.type === "el" && isCard(n))) ||
     (!!only &&
@@ -1739,7 +1741,15 @@ function Grid({ node, a, env }: { node: El; a: Attrs; env: Env }) {
   const align = ALIGN[String(a.align ?? "stretch")] ?? "stretch";
   return (
     <View style={style}>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", rowGap: gap, marginHorizontal: -gap / 2, alignItems: align }}>
+      <View
+        style={{
+          flexDirection: "row",
+          flexWrap: "wrap",
+          rowGap: gap,
+          marginHorizontal: -gap / 2,
+          alignItems: align,
+        }}
+      >
         <Kids nodes={node.children} env={env} ns="view" cell={cell} />
       </View>
     </View>
@@ -1918,11 +1928,19 @@ function Carousel({ node, a, env }: { node: El; a: Attrs; env: Env }) {
   const gap = (num(a.gap) ?? 2) * 4;
   const kids = node.children.filter((c) => c.type !== "text" || c.text.trim());
   const many = kids.length > 1 || kids.some((c) => c.type === "each");
-  const share = typeof a.itemWidth === "string" && a.itemWidth.endsWith("%") ? Number.parseFloat(a.itemWidth) / 100 : undefined;
-  const page = w ? Math.round(w * Math.max(0.4, Math.min(1, share ?? (a.peek === false || !many ? 1 : 0.86)))) : 0;
+  const share =
+    typeof a.itemWidth === "string" && a.itemWidth.endsWith("%")
+      ? Number.parseFloat(a.itemWidth) / 100
+      : undefined;
+  const page = w
+    ? Math.round(w * Math.max(0.4, Math.min(1, share ?? (a.peek === false || !many ? 1 : 0.86))))
+    : 0;
   const style = boxStyle({ ...a, gap: undefined }, look, false, 0);
   return (
-    <View style={[{ width: "100%" }, style]} onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))}>
+    <View
+      style={[{ width: "100%" }, style]}
+      onLayout={(e) => setW(Math.round(e.nativeEvent.layout.width))}
+    >
       {page ? (
         <ScrollView
           horizontal
@@ -1963,17 +1981,37 @@ function Dots({ at, node, env, look }: { at: number; node: El; env: Env; look: L
   return (
     <View style={{ flexDirection: "row", justifyContent: "center", gap: 5, marginTop: 10 }}>
       {Array.from({ length: Math.min(n, 12) }, (_, i) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: one dot per page
-        <View key={i} style={{ width: i === at ? 14 : 6, height: 6, borderRadius: 3, backgroundColor: i === at ? look.ink : look.t.border }} />
+        <View
+          // biome-ignore lint/suspicious/noArrayIndexKey: one dot per page
+          key={i}
+          style={{
+            width: i === at ? 14 : 6,
+            height: 6,
+            borderRadius: 3,
+            backgroundColor: i === at ? look.ink : look.t.border,
+          }}
+        />
       ))}
     </View>
   );
 }
 
 /** <map pins={[{lat, lng, label}]} value={chosen} zoom height/>: see live-map.tsx. */
-function MapEl({ a, write, on, look }: { a: Attrs; write: ((v: unknown) => void) | undefined; on: Handlers; look: Look }) {
+function MapEl({
+  a,
+  write,
+  on,
+  look,
+}: {
+  a: Attrs;
+  write: ((v: unknown) => void) | undefined;
+  on: Handlers;
+  look: Look;
+}) {
   const host = useContext(LiveHost);
-  const pins = readPins(a.pins ?? a.markers ?? a.places).map((p) => (p.color ? { ...p, color: liveColor(p.color, look) ?? p.color } : p));
+  const pins = readPins(a.pins ?? a.markers ?? a.places).map((p) =>
+    p.color ? { ...p, color: liveColor(p.color, look) ?? p.color } : p,
+  );
   const picked = num(a.value ?? a.selected ?? a.focus);
   const select = changer(write, on);
   const c = a.center && typeof a.center === "object" ? readPins([a.center])[0] : undefined;
@@ -2320,6 +2358,7 @@ function LiveSlider({ a, on, write }: { a: Attrs; on: Handlers; write?: (v: unkn
     sentAt.current = 0;
     flush();
   });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: held.current changes only when the value does and no finger is down
   const thumb = useMemo(
     () => (
       <Slider
@@ -2349,7 +2388,6 @@ function LiveSlider({ a, on, write }: { a: Attrs; on: Handlers; write?: (v: unkn
         style={{ height: 36, marginHorizontal: Platform.OS === "android" ? -12 : 0 }}
       />
     ),
-    // biome-ignore lint/correctness/useExhaustiveDependencies: held.current changes only when the value does and no finger is down
     [held.current, min, max, step, disabled, color, track, label, flush, lock],
   );
   return (
@@ -2618,6 +2656,7 @@ function Choice({
             const on_ = i === selected;
             return (
               <Press
+                // biome-ignore lint/suspicious/noArrayIndexKey: options are positional; two of them can share a label
                 key={`${i}${o.label}`}
                 role="radio"
                 selected={on_}
@@ -2668,6 +2707,7 @@ function Choice({
         <View style={{ borderRadius: 14, overflow: "hidden", backgroundColor: look.fill }}>
           {options.map((o, i) => (
             <Press
+              // biome-ignore lint/suspicious/noArrayIndexKey: options are positional; two of them can share a label
               key={`${i}${o.label}`}
               role="radio"
               selected={i === selected}
@@ -2769,6 +2809,7 @@ function Segmented({
         ) : null}
         {options.map((o, i) => (
           <Pressable
+            // biome-ignore lint/suspicious/noArrayIndexKey: options are positional; two of them can share a label
             key={`${i}${o.label}`}
             accessibilityRole="tab"
             accessibilityState={{ selected: i === selected }}
@@ -2880,7 +2921,9 @@ function LiveSvg({ node, a, env }: { node: El; a: Attrs; env: Env }) {
   const vh = box?.[3] ?? clampN(num(a.height), 1, 4000) ?? 100;
   // The view's size is the size of the picture the native side paints into, so it stays sane.
   const ratio = Math.max(0.2, Math.min(8, vw / vh));
-  const fixedW = String(a.width ?? "").endsWith("%") ? undefined : clampN(num(a.width ?? a.size), 1, 1600);
+  const fixedW = String(a.width ?? "").endsWith("%")
+    ? undefined
+    : clampN(num(a.width ?? a.size), 1, 1600);
   const fixedH = clampN(num(a.height), 1, 1600);
   const style: VS = fixedW
     ? { width: fixedW, height: fixedH ?? Math.min(1600, fixedW / ratio), maxWidth: "100%" }
@@ -2898,11 +2941,11 @@ function LiveSvg({ node, a, env }: { node: El; a: Attrs; env: Env }) {
   // Labels that would land on each other are moved clear (see label-board.ts).
   const [board] = useState(() => new LabelBoard(0, 0));
   if (size) board.resize(size.w, size.h);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the attributes are read through their text form below
   const labels = useMemo<LabelScope | null>(() => {
     if (!labelled || !size) return null;
     const m = viewBoxMatrix(box ?? [0, 0, vw, vh], size.w, size.h, rule);
     return { m, vw, vh, inherited: labelStyle(a), board };
-    // biome-ignore lint/correctness/useExhaustiveDependencies: the attributes are read through their text form below
   }, [labelled, size?.w, size?.h, box?.join(), vw, vh, rule, JSON.stringify(labelStyle(a))]);
   return (
     <View
@@ -3152,9 +3195,13 @@ function SvgLabel({ node, env }: { node: El; env: Env }) {
       }
     }
   }
-  const boxKey = box ? `${box.x.toFixed(1)},${box.y.toFixed(1)},${box.w.toFixed(1)},${box.h.toFixed(1)}` : "";
+  const boxKey = box
+    ? `${box.x.toFixed(1)},${box.y.toFixed(1)},${box.w.toFixed(1)},${box.h.toFixed(1)}`
+    : "";
   // biome-ignore lint/correctness/useExhaustiveDependencies: the box is compared by its text form
-  useEffect(() => { board?.set(id, box); }, [board, id, boxKey]);
+  useEffect(() => {
+    board?.set(id, box);
+  }, [board, id, boxKey]);
   const shift = board?.shift(id) ?? { dx: 0, dy: 0 };
   return (
     <>

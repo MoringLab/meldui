@@ -166,10 +166,21 @@ describe("Live program", () => {
 
   it("opens a sheet with a plain copy of what it was given", () => {
     const got: Record<string, unknown>[] = [];
-    const { decls } = declarations("state pics = [\"https://a/1.jpg\"]");
+    const { decls } = declarations('state pics = ["https://a/1.jpg"]');
     const p = new LiveProgram(decls, new LiveState(), { sheet: (s) => got.push(s) });
-    p.run(handlerCode('() => sheet({title: "온더테이블", prompt: "이 식당 정보", images: pics, action: {label: "예약하기", ask: "온더테이블 예약해 줘"}})'));
-    expect(got).toEqual([{ title: "온더테이블", prompt: "이 식당 정보", images: ["https://a/1.jpg"], action: { label: "예약하기", ask: "온더테이블 예약해 줘" } }]);
+    p.run(
+      handlerCode(
+        '() => sheet({title: "온더테이블", prompt: "이 식당 정보", images: pics, action: {label: "예약하기", ask: "온더테이블 예약해 줘"}})',
+      ),
+    );
+    expect(got).toEqual([
+      {
+        title: "온더테이블",
+        prompt: "이 식당 정보",
+        images: ["https://a/1.jpg"],
+        action: { label: "예약하기", ask: "온더테이블 예약해 줘" },
+      },
+    ]);
     expect(() => p.read('sheet({title: "x"})')).toThrow(LiveError);
   });
 });
@@ -509,7 +520,9 @@ describe("safe SVG values", () => {
 
 describe("SVG coordinates", () => {
   const near = (a: readonly number[], b: readonly number[]) =>
-    a.forEach((v, i) => expect(v).toBeCloseTo(b[i] as number, 6));
+    a.forEach((v, i) => {
+      expect(v).toBeCloseTo(b[i] as number, 6);
+    });
 
   it("reads transforms in order", () => {
     expect(parseTransform("translate(10 20)")).toEqual([1, 0, 0, 1, 10, 20]);

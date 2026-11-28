@@ -87,7 +87,10 @@ export function readableText(compiled: {
           s(c.title) || s(c.month),
           ...list(c.events)
             .filter(isRecord)
-            .map((e) => `- ${joined(str(e.date) + (str(e.end) ? `~${str(e.end)}` : ""), str(e.time), str(e.title))}`),
+            .map(
+              (e) =>
+                `- ${joined(str(e.date) + (str(e.end) ? `~${str(e.end)}` : ""), str(e.time), str(e.title))}`,
+            ),
         ]
           .filter(Boolean)
           .join("\n");

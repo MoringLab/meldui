@@ -207,8 +207,8 @@ export class GatewayAdapter implements UIModelAdapter {
 
 export * from "./examples.js";
 export * from "./health.js";
+export * from "./live-prompt.js";
 export * from "./presentation.js";
 export * from "./prompt.js";
 export * from "./quality.js";
 export * from "./vision.js";
-export * from "./live-prompt.js";

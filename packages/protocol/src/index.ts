@@ -183,7 +183,10 @@ export const functionDefinitions = [
 ];
 const gap = z.enum(["xs", "sm", "md", "lg", "xl"]).optional();
 /** Room between and around things: a token, or steps of 4dp (padding={3} is 12dp). */
-const spacing = z.union([z.enum(["none", "xs", "sm", "md", "lg", "xl"]), z.number().min(0).max(24)]);
+const spacing = z.union([
+  z.enum(["none", "xs", "sm", "md", "lg", "xl"]),
+  z.number().min(0).max(24),
+]);
 const inset = z.union([
   spacing,
   z.object({
@@ -197,7 +200,10 @@ const inset = z.union([
 ]);
 /** A length: dp, a fraction up to 1, or "120px" / "50%" (may be computed). */
 const length = z.union([text, z.number().min(0).max(1200)]);
-const corner = z.union([z.enum(["none", "sm", "md", "lg", "xl", "2xl", "3xl", "full"]), z.number().min(0).max(64)]);
+const corner = z.union([
+  z.enum(["none", "sm", "md", "lg", "xl", "2xl", "3xl", "full"]),
+  z.number().min(0).max(64),
+]);
 /**
  * How a container looks. Colours are roles (primary, secondary, tertiary, accent, info, success,
  * warning, danger, surface, surface-secondary, background) or #hex / rgb(), and may be computed.
@@ -205,12 +211,17 @@ const corner = z.union([z.enum(["none", "sm", "md", "lg", "xl", "2xl", "3xl", "f
 const paint = {
   background: text.optional(),
   borderColor: text.optional(),
-  radius: z.union([corner, z.object({
-    topLeft: corner.optional(),
-    topRight: corner.optional(),
-    bottomLeft: corner.optional(),
-    bottomRight: corner.optional(),
-  })]).optional(),
+  radius: z
+    .union([
+      corner,
+      z.object({
+        topLeft: corner.optional(),
+        topRight: corner.optional(),
+        bottomLeft: corner.optional(),
+        bottomRight: corner.optional(),
+      }),
+    ])
+    .optional(),
   /** The colour of the words on it; by default what reads on `background`. */
   theme: z.enum(["light", "dark"]).optional(),
   /** Keeps what is inside within the corners. */
@@ -538,7 +549,12 @@ export const componentSchemas = {
   Divider: z.object(common),
   Tabs: z.object({ ...common, tabs: z.array(item).min(1).max(20), value: text }),
   Accordion: z.object({ ...common, items: z.array(item).min(1).max(30), value: text }),
-  Heading: z.object({ ...common, text, level: z.number().int().min(1).max(6).default(2), color: text.optional() }),
+  Heading: z.object({
+    ...common,
+    text,
+    level: z.number().int().min(1).max(6).default(2),
+    color: text.optional(),
+  }),
   Text: z.object({
     ...common,
     text,
@@ -906,7 +922,9 @@ export const componentSchemas = {
     layout: z.enum(["auto", "tree", "circle", "row", "manual"]).default("auto"),
     direction: z.enum(["down", "right"]).default("down"),
     /** The form: boxes and arrows, or a shape made for the content. */
-    kind: z.enum(["flow", "timeline", "layers", "funnel", "mindmap", "sequence", "quadrant"]).optional(),
+    kind: z
+      .enum(["flow", "timeline", "layers", "funnel", "mindmap", "sequence", "quadrant"])
+      .optional(),
     /** The tapped node (two-way): anything else in the UI may react to it with {#if}. */
     value: text.optional(),
     /** Whether a tap opens the panel with the node's detail (off when the UI answers the tap itself). */
@@ -943,7 +961,9 @@ export const componentSchemas = {
             /** The next step in the detail sheet ({label, ask}: the ask is sent as the user's message), or a tap handler. */
             action: z
               .union([
-                z.object({ label: z.string().min(1).max(40), ask: z.string().min(1).max(400) }).strict(),
+                z
+                  .object({ label: z.string().min(1).max(40), ask: z.string().min(1).max(400) })
+                  .strict(),
                 z.object({ event: z.unknown() }).passthrough(),
               ])
               .optional(),

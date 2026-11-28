@@ -43,7 +43,6 @@ import Svg, {
 import { AttachmentMedia, ContentProvider, MediaContent } from "./content.js";
 import { localCalendarDate } from "./date.js";
 import { CalendarView, LinkView, MediaView, SvgMarkupView } from "./extras.js";
-import { colorOf } from "./style.js";
 import {
   ActionButton,
   BoxView,
@@ -69,6 +68,7 @@ import {
 import { LearningView, learningNames } from "./learning.js";
 import { LiveView } from "./live.js";
 import { SafeMarkdown } from "./markdown.js";
+import { colorOf } from "./style.js";
 import { FitTable } from "./table.js";
 import {
   CollectionView,
@@ -415,7 +415,17 @@ const ICON_SIZE: Record<string, number> = { xs: 14, sm: 16, md: 20, lg: 24, xl: 
 
 /** Whether a Row or Column asks for a layout of its own, which BoxView draws. */
 const styled = (p: Record<string, unknown>, row = false) =>
-  Boolean(p.justify || p.flex || p.width || p.padding || p.background || p.radius || p.height || p.border || p.action) ||
+  Boolean(
+    p.justify ||
+      p.flex ||
+      p.width ||
+      p.padding ||
+      p.background ||
+      p.radius ||
+      p.height ||
+      p.border ||
+      p.action,
+  ) ||
   p.wrap !== undefined ||
   (row && (Boolean(p.align) || p.gap !== undefined));
 
@@ -451,11 +461,22 @@ export function NativeView({ node, runtime, surfaceId, children, renderChild }: 
     ...family,
   } as const;
   const container = {
-    gap: typeof p.gap === "number" ? p.gap * 4 : kit.tokens.spacing[(p.gap ?? "md") as keyof UIKit["tokens"]["spacing"]],
+    gap:
+      typeof p.gap === "number"
+        ? p.gap * 4
+        : kit.tokens.spacing[(p.gap ?? "md") as keyof UIKit["tokens"]["spacing"]],
   };
   const badgeColor = (b: Record<string, unknown>) =>
     colorOf(b.color, t, mode === "dark") ??
-    (b.tone === "success" ? t.success : b.tone === "danger" ? t.danger : b.tone === "warning" ? (t.warning ?? "#D97706") : b.tone === "info" ? colorOf("info", t, mode === "dark") : undefined);
+    (b.tone === "success"
+      ? t.success
+      : b.tone === "danger"
+        ? t.danger
+        : b.tone === "warning"
+          ? (t.warning ?? "#D97706")
+          : b.tone === "info"
+            ? colorOf("info", t, mode === "dark")
+            : undefined);
   const control = {
     minHeight: 48,
     borderRadius: 12,
@@ -546,7 +567,8 @@ export function NativeView({ node, runtime, surfaceId, children, renderChild }: 
     case "Row":
       // A row written with any intent of its own lays out as asked; only a bare <Row> spreads
       // its children evenly and wraps them.
-      if (styled(p, true)) return <BoxView {...{ node, runtime, surfaceId, children, renderChild }} />;
+      if (styled(p, true))
+        return <BoxView {...{ node, runtime, surfaceId, children, renderChild }} />;
       return (
         <View style={{ ...container, flexDirection: "row", flexWrap: "wrap" }}>
           {React.Children.map(children, (child) => (
@@ -614,7 +636,11 @@ export function NativeView({ node, runtime, surfaceId, children, renderChild }: 
     case "Collection":
       return <CollectionView {...{ node, runtime, surfaceId, children, renderChild }} />;
     case "Live":
-      return <LiveView node={node} runtime={runtime} surfaceId={surfaceId} renderChild={renderChild}>{null}</LiveView>;
+      return (
+        <LiveView node={node} runtime={runtime} surfaceId={surfaceId} renderChild={renderChild}>
+          {null}
+        </LiveView>
+      );
     case "Svg":
       return <SvgMarkupView {...{ node, runtime, surfaceId, children, renderChild }} />;
     case "Media":
@@ -692,7 +718,10 @@ export function NativeView({ node, runtime, surfaceId, children, renderChild }: 
           name={String(p.name)}
           label={p.label}
           size={typeof p.size === "number" ? p.size : ICON_SIZE[String(p.size)]}
-          color={colorOf(p.color, t, mode === "dark") ?? (!p.tone || p.tone === "default" ? (ink ?? t.foreground) : toneColor(t, p.tone))}
+          color={
+            colorOf(p.color, t, mode === "dark") ??
+            (!p.tone || p.tone === "default" ? (ink ?? t.foreground) : toneColor(t, p.tone))
+          }
         />
       );
     case "Badge":
@@ -709,10 +738,15 @@ export function NativeView({ node, runtime, surfaceId, children, renderChild }: 
             borderRadius: 20,
           }}
         >
-          {p.icon ? (
-            <NativeIcon name={p.icon} size={14} color={badgeColor(p) ?? t.muted} />
-          ) : null}
-          <Text style={{ ...family, color: badgeColor(p) ?? t.foreground, fontSize: 13, lineHeight: 18 }}>
+          {p.icon ? <NativeIcon name={p.icon} size={14} color={badgeColor(p) ?? t.muted} /> : null}
+          <Text
+            style={{
+              ...family,
+              color: badgeColor(p) ?? t.foreground,
+              fontSize: 13,
+              lineHeight: 18,
+            }}
+          >
             {String(p.text ?? "")}
           </Text>
         </View>

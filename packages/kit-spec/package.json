@@ -1,5 +1,5 @@
 {
-  "name": "@engine/kit-spec",
+  "name": "@meldui/kit-spec",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -23,7 +23,7 @@
     "build": "tsup src/index.ts --format esm --dts --sourcemap --clean"
   },
   "dependencies": {
-    "@engine/protocol": "workspace:*",
+    "@meldui/protocol": "workspace:*",
     "zod": "3.25.76"
   }
 }

@@ -57,10 +57,10 @@ await writeFile(
   `
 import React,{act} from 'react';
 import {renderToString} from 'react-dom/server';
-import {createUIRuntime, UIProvider, UISurface} from '@engine/renderer-react';
-import {neutral} from '@engine/kit-neutral';
-import {CATALOG_ID} from '@engine/protocol';
-import {GatewayAdapter} from '@engine/adapter-gateway';
+import {createUIRuntime, UIProvider, UISurface} from '@meldui/renderer-react';
+import {neutral} from '@meldui/kit-neutral';
+import {CATALOG_ID} from '@meldui/protocol';
+import {GatewayAdapter} from '@meldui/adapter-gateway';
 import {JSDOM} from 'jsdom';
 import {createRoot} from 'react-dom/client';
 import {z} from 'zod';

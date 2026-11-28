@@ -1,5 +1,5 @@
 {
-  "name": "@engine/adapter-mcp-apps",
+  "name": "@meldui/adapter-mcp-apps",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -23,8 +23,8 @@
     "build": "tsup src/index.ts --format esm --dts --sourcemap --clean"
   },
   "dependencies": {
-    "@engine/core": "workspace:*",
-    "@engine/protocol": "workspace:*",
+    "@meldui/core": "workspace:*",
+    "@meldui/protocol": "workspace:*",
     "@modelcontextprotocol/ext-apps": "2.0.3",
     "zod": "4.6.5"
   },

@@ -1,4 +1,4 @@
-import { CATALOG_ID, COMPONENT_NAMES, ComponentDefinitionSchema } from "@engine/protocol";
+import { CATALOG_ID, COMPONENT_NAMES, ComponentDefinitionSchema } from "@meldui/protocol";
 import { z } from "zod";
 
 const colors = z
@@ -214,14 +214,14 @@ export const KitExampleSchema = z.object({
 });
 export type KitExample = z.infer<typeof KitExampleSchema>;
 
-export { componentProps, defineComponent } from "@engine/protocol";
+export { componentProps, defineComponent } from "@meldui/protocol";
 export * from "./conformance.js";
 export * from "./patterns.js";
 export * from "./reference-components.js";
 /** Add or replace semantic definitions while implementation code stays in platform registries. */
 export function extendKit(
   kit: UIKitInput,
-  definitions: { name: string; definition: import("@engine/protocol").ComponentDefinition }[],
+  definitions: { name: string; definition: import("@meldui/protocol").ComponentDefinition }[],
   catalogId: string,
 ): UIKit {
   const resolved = validateKit(kit);

@@ -1,4 +1,4 @@
-import { assertSafeJson, type HostBridge } from "@engine/core";
+import { assertSafeJson, type HostBridge } from "@meldui/core";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useUI } from "./renderer.js";
 export type AppResource = { id: string; version: string; source: string; css?: string };

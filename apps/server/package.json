@@ -1,5 +1,5 @@
 {
-  "name": "@engine/server",
+  "name": "@meldui/server",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,19 +8,19 @@
     "start": "tsx src/index.ts"
   },
   "dependencies": {
-    "@engine/adapter-gateway": "workspace:*",
-    "@engine/core": "workspace:*",
-    "@engine/kit-brand": "workspace:*",
-    "@engine/kit-editorial": "workspace:*",
-    "@engine/kit-neutral": "workspace:*",
-    "@engine/protocol": "workspace:*",
-    "@engine/sandbox": "workspace:*",
+    "@meldui/adapter-gateway": "workspace:*",
+    "@meldui/core": "workspace:*",
+    "@meldui/kit-brand": "workspace:*",
+    "@meldui/kit-editorial": "workspace:*",
+    "@meldui/kit-neutral": "workspace:*",
+    "@meldui/protocol": "workspace:*",
+    "@meldui/sandbox": "workspace:*",
     "chart.js": "4.5.1",
     "d3": "7.9.0",
     "esbuild": "0.25.12",
     "gsap": "3.13.0",
     "katex": "0.18.2",
     "three": "0.180.0",
-    "@engine/kit-spec": "workspace:*"
+    "@meldui/kit-spec": "workspace:*"
   }
 }

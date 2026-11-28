@@ -1,4 +1,4 @@
-import type { Diagnostic } from "@engine/protocol";
+import type { Diagnostic } from "@meldui/protocol";
 
 /** UTF-8/NDJSON decoder that never guesses incomplete JSON. */
 export class NDJSONDecoder {

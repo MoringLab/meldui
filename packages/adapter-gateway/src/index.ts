@@ -5,8 +5,8 @@ import {
   readBytes,
   type UIModelAdapter,
   type UIModelEvent,
-} from "@engine/core";
-import { type Diagnostic, MessageSchema } from "@engine/protocol";
+} from "@meldui/core";
+import { type Diagnostic, MessageSchema } from "@meldui/protocol";
 import { normalizeMessage } from "./quality.js";
 
 export type GatewayOptions = {

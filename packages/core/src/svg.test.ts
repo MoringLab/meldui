@@ -1,4 +1,4 @@
-import { buildCatalogSchema, CATALOG_ID, componentProps, defineComponent } from "@engine/protocol";
+import { buildCatalogSchema, CATALOG_ID, componentProps, defineComponent } from "@meldui/protocol";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { compileSvg, createUIRuntime, HostBridge, sceneShapes } from "./index.js";

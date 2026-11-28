@@ -1,14 +1,14 @@
-import { AnswerSession, HostBridge } from "@engine/core";
-import { editorial } from "@engine/kit-editorial";
-import { neutral } from "@engine/kit-neutral";
-import { extendKit, referenceComponents } from "@engine/kit-spec";
-import { AnswerView, createUIRuntime, UIProvider } from "@engine/renderer-react";
+import { AnswerSession, HostBridge } from "@meldui/core";
+import { editorial } from "@meldui/kit-editorial";
+import { neutral } from "@meldui/kit-neutral";
+import { extendKit, referenceComponents } from "@meldui/kit-spec";
+import { AnswerView, createUIRuntime, UIProvider } from "@meldui/renderer-react";
 import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import custom from "../../../fixtures/custom/case.json";
 import { loadAppResources } from "./app-resources";
 import { customComponents } from "./custom-components";
-import "@engine/renderer-react/styles.css";
+import "@meldui/renderer-react/styles.css";
 import "./showcase.css";
 function Studio() {
   const [kit, setKit] = useState("neutral"),

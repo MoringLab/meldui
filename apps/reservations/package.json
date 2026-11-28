@@ -1,5 +1,5 @@
 {
-  "name": "@engine/reservations",
+  "name": "@meldui/reservations",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "start": "tsx src/server.ts"
   },
   "dependencies": {
-    "@engine/core": "workspace:*",
-    "@engine/protocol": "workspace:*"
+    "@meldui/core": "workspace:*",
+    "@meldui/protocol": "workspace:*"
   }
 }

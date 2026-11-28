@@ -18,7 +18,7 @@ import {
   repairComponent,
   type UIMessage,
   type UserAction,
-} from "@engine/protocol";
+} from "@meldui/protocol";
 import { assertSafeJson, evaluateExpression, resolvePath } from "./expression.js";
 import { compileFormula } from "./formula.js";
 import { LiveState } from "./live/program.js";

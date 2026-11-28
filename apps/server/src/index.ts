@@ -22,7 +22,7 @@ import {
   selectExamples,
   toPromptExample,
   visionMessages,
-} from "@engine/adapter-gateway";
+} from "@meldui/adapter-gateway";
 import {
   AnswerSession,
   AttachmentRegistry,
@@ -30,19 +30,19 @@ import {
   createUIRuntime,
   type UIModelEvent,
   type UIRuntime,
-} from "@engine/core";
-import { brand, brandExamples } from "@engine/kit-brand";
-import { editorial, editorialExamples } from "@engine/kit-editorial";
-import { neutral, neutralExamples } from "@engine/kit-neutral";
-import { extendKit, referenceComponents } from "@engine/kit-spec";
+} from "@meldui/core";
+import { brand, brandExamples } from "@meldui/kit-brand";
+import { editorial, editorialExamples } from "@meldui/kit-editorial";
+import { neutral, neutralExamples } from "@meldui/kit-neutral";
+import { extendKit, referenceComponents } from "@meldui/kit-spec";
 import {
   AttachmentManifestSchema,
   buildCatalogSchema,
   type Diagnostic,
   HostPolicySchema,
   type UIMessage,
-} from "@engine/protocol";
-import { DockerSandboxRuntime, SandboxRequestSchema } from "@engine/sandbox";
+} from "@meldui/protocol";
+import { DockerSandboxRuntime, SandboxRequestSchema } from "@meldui/sandbox";
 import { resourceBundle } from "./resources.js";
 
 try {

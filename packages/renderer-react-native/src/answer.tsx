@@ -1,5 +1,5 @@
-import type { AnswerSession, CitationSource, CitationView } from "@engine/core";
-import type { AnswerBlock } from "@engine/protocol";
+import type { AnswerSession, CitationSource, CitationView } from "@meldui/core";
+import type { AnswerBlock } from "@meldui/protocol";
 import React, { type ReactNode, useMemo, useState, useSyncExternalStore } from "react";
 import { Animated, Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { ContentProvider, MediaContent, useContentHost } from "./content.js";
@@ -95,7 +95,7 @@ export type AnswerViewProps = {
   renderLayout?: (children: ReactNode) => ReactNode;
   /**
    * Host view for a sandbox (HTML/JS) block, e.g. an isolated web view built with
-   * `sandboxDocument` from @engine/core. Without it the block shows its fallback text.
+   * `sandboxDocument` from @meldui/core. Without it the block shows its fallback text.
    */
   renderSandbox?: (block: SandboxBlockView) => ReactNode;
   /** Resolves inline citation ids ("[w1]") in Markdown; unresolved ids are dropped. */

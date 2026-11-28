@@ -1,5 +1,5 @@
 import { A2uiSurface, createBinderlessComponentImplementation } from "@a2ui/react/v0_9";
-import type { ContentHost } from "@engine/core";
+import type { ContentHost } from "@meldui/core";
 import {
   createUIRuntime as createCoreRuntime,
   keyedRuns,
@@ -7,9 +7,9 @@ import {
   type RuntimeOptions,
   resolvePath,
   type UIRuntime,
-} from "@engine/core";
-import { resolveTypography, type UIKit, validateKit } from "@engine/kit-spec";
-import { type ChildList, componentSchemas } from "@engine/protocol";
+} from "@meldui/core";
+import { resolveTypography, type UIKit, validateKit } from "@meldui/kit-spec";
+import { type ChildList, componentSchemas } from "@meldui/protocol";
 import React, {
   type CSSProperties,
   createContext,

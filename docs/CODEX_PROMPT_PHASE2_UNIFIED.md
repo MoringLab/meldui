@@ -1,7 +1,7 @@
 # Codex Prompt: Phase 2 (Unified)
 
 > Supersedes `CODEX_PROMPT_PHASE2.md` and `CODEX_PROMPT_PHASE2_ADDENDUM.md`. Use this file alone.
-> Repo: `/home/louis/Documents/.dev/engine` (working name `engine`, packages under `@engine/*`).
+> Repo: `/home/louis/Documents/.dev/engine` (working name `engine`, packages under `@meldui/*`).
 > Paste everything below the line into Codex.
 
 ---

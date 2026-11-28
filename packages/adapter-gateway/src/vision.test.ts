@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { AttachmentRegistry } from "@engine/core";
+import { AttachmentRegistry } from "@meldui/core";
 import { expect, it } from "vitest";
 import { visionMessages } from "./vision.js";
 

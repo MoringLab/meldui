@@ -15,20 +15,20 @@ export default defineConfig({
   })),
   webServer: [
     {
-      command: "pnpm --filter @engine/playground dev",
+      command: "pnpm --filter @meldui/playground dev",
       url: "http://127.0.0.1:5173",
       reuseExistingServer: !process.env.CI,
       timeout: 30000,
     },
     {
-      command: "pnpm --filter @engine/server start",
+      command: "pnpm --filter @meldui/server start",
       url: "http://127.0.0.1:8787/api/health",
       reuseExistingServer: !process.env.CI,
       env: { OMNIROUTE_API_KEY: "", ENGINE_SANDBOX_PROVIDER: "", ENGINE_VISION: "0" },
       timeout: 30000,
     },
     {
-      command: "pnpm --filter @engine/reservations start",
+      command: "pnpm --filter @meldui/reservations start",
       url: "http://127.0.0.1:8788/health",
       reuseExistingServer: !process.env.CI,
       env: { RESERVATION_DB: "artifacts/reservations/e2e.sqlite" },

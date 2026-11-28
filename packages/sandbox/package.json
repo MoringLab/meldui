@@ -1,5 +1,5 @@
 {
-  "name": "@engine/sandbox",
+  "name": "@meldui/sandbox",
   "version": "0.1.0",
   "private": true,
   "type": "module",

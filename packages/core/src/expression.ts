@@ -1,4 +1,4 @@
-import { type Expr, ExprSchema } from "@engine/protocol";
+import { type Expr, ExprSchema } from "@meldui/protocol";
 
 /** Check untrusted JSON before recursive schema validation or upstream mutation. */
 export function assertSafeJson(value: unknown, maxDepth = 50): void {

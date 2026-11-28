@@ -147,7 +147,7 @@ class AnswerDecoder {
 }
 
 /// The components of an updateComponents line that cannot be parsed as a whole: every
-/// `{"id":…,"component":…}` object that parses on its own is kept (mirrors @engine/core).
+/// `{"id":…,"component":…}` object that parses on its own is kept (mirrors @meldui/core).
 Map<String, dynamic>? salvageComponents(String line) {
   if (!line.contains('"updateComponents"')) return null;
   final surfaceId = RegExp(r'"surfaceId"\s*:\s*"([^"\\]{1,128})"').firstMatch(line)?.group(1);
@@ -246,7 +246,7 @@ int _closingBrace(String text, int from) {
 }
 
 /// JSON slips inside long lines: a key missing its opening quote, an unquoted key, a trailing
-/// comma. Only text outside strings changes (mirrors repairJsonSyntax in @engine/core).
+/// comma. Only text outside strings changes (mirrors repairJsonSyntax in @meldui/core).
 String repairJsonSyntax(String line) {
   final out = StringBuffer();
   var inString = false;
@@ -321,7 +321,7 @@ bool _objectContext(String prefix) {
 }
 
 /// A control line cut short after its last complete value: closes the objects and arrays it
-/// left open, outside strings (mirrors closeTruncated in @engine/core).
+/// left open, outside strings (mirrors closeTruncated in @meldui/core).
 Map<String, dynamic>? closeTruncated(String line) {
   final stack = <String>[];
   var inString = false;

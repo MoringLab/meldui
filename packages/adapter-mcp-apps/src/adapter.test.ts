@@ -1,4 +1,4 @@
-import { HostBridge } from "@engine/core";
+import { HostBridge } from "@meldui/core";
 import { expect, it } from "vitest";
 import { z } from "zod";
 import { connectMeldUIApp, createMeldUIAppBridge, meldUIResource } from "./index.js";

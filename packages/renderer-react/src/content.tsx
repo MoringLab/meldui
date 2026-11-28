@@ -6,7 +6,7 @@ import {
   mediaLayout,
   type ResolvedAttachment,
   resolveAttachment,
-} from "@engine/core";
+} from "@meldui/core";
 import React, {
   createContext,
   type ReactNode,

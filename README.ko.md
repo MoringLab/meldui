@@ -2,7 +2,7 @@
 
 React 웹, React Native·Expo, Flutter용 생성형 답변 SDK입니다. Markdown·인터랙티브 화면·호스트 미디어를 섞고, 세 디자인 Kit를 바꿔도 입력값을 유지합니다. 공통 카탈로그는 50개 컴포넌트입니다.
 
-프로젝트 이름은 MeldUI입니다. 기존 `@engine/*` 패키지명, `engine_flutter`, 앱 ID와 프로토콜·카탈로그 ID는 호환성을 위해 유지합니다.
+프로젝트 이름은 MeldUI이고 패키지 스코프는 `@meldui/*`입니다(이전 `@engine/*`). `engine_flutter`, 앱 ID와 프로토콜·카탈로그 ID는 호환성을 위해 유지합니다.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -11,7 +11,7 @@ pnpm schemas
 # .env.example을 참고해 서버에만 OMNIROUTE_API_KEY 설정
 pnpm dev
 # 별도 터미널: 예약 서비스
-pnpm --filter @engine/reservations start
+pnpm --filter @meldui/reservations start
 ```
 
 [인터페이스 랩](http://127.0.0.1:5173) · [30개 Showcase](http://127.0.0.1:5173/showcase.html) · [SQLite 예약 앱](http://127.0.0.1:5173/reservation.html). 리플레이에는 모델이 필요 없습니다. 실제 생성은 로컬 OmniRoute를 거치며, 키는 앱에 포함하지 않습니다.

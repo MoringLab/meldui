@@ -1,4 +1,4 @@
-import { componentSchemas, type Expr, SceneNodeSchema } from "@engine/protocol";
+import { componentSchemas, type Expr, SceneNodeSchema } from "@meldui/protocol";
 import { SaxesParser } from "saxes";
 export type SvgPart = {
   label?: string;

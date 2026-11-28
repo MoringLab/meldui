@@ -1,8 +1,8 @@
-import type { UIRuntime } from "@engine/core";
-import { editorial } from "@engine/kit-editorial";
-import { neutral } from "@engine/kit-neutral";
-import { CATALOG_ID } from "@engine/protocol";
-import { createUIRuntime, UIProvider, UISurface } from "@engine/renderer-react-native";
+import type { UIRuntime } from "@meldui/core";
+import { editorial } from "@meldui/kit-editorial";
+import { neutral } from "@meldui/kit-neutral";
+import { CATALOG_ID } from "@meldui/protocol";
+import { createUIRuntime, UIProvider, UISurface } from "@meldui/renderer-react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";

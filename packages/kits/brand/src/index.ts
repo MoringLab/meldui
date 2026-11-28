@@ -1,5 +1,5 @@
-import { defineKit } from "@engine/kit-spec";
-import { CATALOG_ID, COMPONENT_NAMES } from "@engine/protocol";
+import { defineKit } from "@meldui/kit-spec";
+import { CATALOG_ID, COMPONENT_NAMES } from "@meldui/protocol";
 import calculator from "../examples/calculator.json";
 import dashboard from "../examples/dashboard.json";
 import form from "../examples/form.json";
@@ -65,5 +65,5 @@ export const brand = defineKit({
   examples: ["calculator", "form", "planner", "dashboard"],
 });
 
-/** Validated few-shot examples this kit ships; see loadKitExamples() in @engine/adapter-gateway. */
+/** Validated few-shot examples this kit ships; see loadKitExamples() in @meldui/adapter-gateway. */
 export const brandExamples: unknown[] = [calculator, form, planner, dashboard];

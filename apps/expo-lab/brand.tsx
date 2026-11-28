@@ -1,4 +1,4 @@
-import { type NativeViewProps, useUI } from "@engine/renderer-react-native";
+import { type NativeViewProps, useUI } from "@meldui/renderer-react-native";
 import { Platform, Pressable, Text, type TextStyle, View } from "react-native";
 
 /**

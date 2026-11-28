@@ -4,7 +4,7 @@ import {
   type ModelRequest,
   type UIModelAdapter,
   type UIModelEvent,
-} from "@engine/core";
+} from "@meldui/core";
 import {
   CATALOG_ID,
   type Capabilities,
@@ -13,7 +13,7 @@ import {
   type HostPolicy,
   MessageSchema,
   type UIMessage,
-} from "@engine/protocol";
+} from "@meldui/protocol";
 import { z } from "zod";
 export const PresentationPlanSchema = z
   .object({

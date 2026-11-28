@@ -1,4 +1,4 @@
-import type { AnswerBlock } from "@engine/protocol";
+import type { AnswerBlock } from "@meldui/protocol";
 import React, { useEffect, useRef, useState } from "react";
 import { useUI } from "./renderer.js";
 export type SandboxViewerRuntime = {

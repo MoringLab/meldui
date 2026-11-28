@@ -1,15 +1,15 @@
 # Custom components, portable scenes and code artifacts
 
-MeldUI retains the v0.9 A2UI wire, original fixtures and `@engine/*` names. Additive APIs let the host extend its catalog and completely replace answer presentation. Authored replays demonstrate capability; model-generated quality is evaluated separately.
+MeldUI retains the v0.9 A2UI wire, original fixtures and `@meldui/*` names. Additive APIs let the host extend its catalog and completely replace answer presentation. Authored replays demonstrate capability; model-generated quality is evaluated separately.
 
 ## Registering a component
 
 ```tsx
 import { z } from 'zod';
-import { componentProps, defineComponent } from '@engine/protocol';
-import { extendKit } from '@engine/kit-spec';
-import { neutral } from '@engine/kit-neutral';
-import { createUIRuntime, UIProvider, AnswerView } from '@engine/renderer-react';
+import { componentProps, defineComponent } from '@meldui/protocol';
+import { extendKit } from '@meldui/kit-spec';
+import { neutral } from '@meldui/kit-neutral';
+import { createUIRuntime, UIProvider, AnswerView } from '@meldui/renderer-react';
 
 const ProductSummary = defineComponent({
   name: 'ProductSummary',
@@ -52,7 +52,7 @@ Web/RN `AnswerView.renderSurface` and `renderLayout`, and Flutter `surfaceBuilde
 ## Compiling SVG and linking state
 
 ```ts
-import { compileSvg } from '@engine/core';
+import { compileSvg } from '@meldui/core';
 const compiled = compileSvg(svgSource, {
   title: 'Assembly', description: 'Move and inspect its parts',
   parts: {
@@ -87,6 +87,6 @@ Iframe isolation does not enforce hard CPU/memory limits or prove all network pa
 
 ## Optional interoperability
 
-`@engine/adapter-copilotkit` exports frontend tool descriptors through HostBridge, explicit shared-state access, a MeldUI activity renderer and a validated Open Intelligent UI activity converter. Supply a distinct answer session per activity; mark cumulative wire content `complete:true` only when generation finishes. `@engine/adapter-mcp-apps` exports standard MCP Apps UI resources, App connection, tool results and an AppBridge backed by HostBridge. These are optional packages; they do not become core dependencies or grant additional permissions. See their package READMEs for registration.
+`@meldui/adapter-copilotkit` exports frontend tool descriptors through HostBridge, explicit shared-state access, a MeldUI activity renderer and a validated Open Intelligent UI activity converter. Supply a distinct answer session per activity; mark cumulative wire content `complete:true` only when generation finishes. `@meldui/adapter-mcp-apps` exports standard MCP Apps UI resources, App connection, tool results and an AppBridge backed by HostBridge. These are optional packages; they do not become core dependencies or grant additional permissions. See their package READMEs for registration.
 
 See the [dated verification report](verification/2026-10-11-phase3/REPORT.md) for tested scope and open quality gates.

@@ -2,7 +2,7 @@
 // events and ranges) and Link (a row that opens a page). Addresses are opened by the host
 // (LinkHandlerContext); only https pages open without one.
 
-import { resolveTypography } from "@engine/kit-spec";
+import { resolveTypography } from "@meldui/kit-spec";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { useContext, useMemo, useState } from "react";
 import { Linking, Platform, Pressable, Text, View } from "react-native";

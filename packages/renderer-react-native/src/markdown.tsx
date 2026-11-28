@@ -8,8 +8,8 @@ import {
   normalizeMathDelimiters,
   prepareMarkdown,
   splitMarkdownBlocks,
-} from "@engine/core";
-import { resolveTypography } from "@engine/kit-spec";
+} from "@meldui/core";
+import { resolveTypography } from "@meldui/kit-spec";
 import {
   type ComponentProps,
   type ComponentType,

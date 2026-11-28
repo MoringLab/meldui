@@ -5,7 +5,7 @@ import {
   inferKind,
   inferMime,
   promptView,
-} from "@engine/protocol";
+} from "@meldui/protocol";
 
 export type AttachPurpose = "display" | "thumbnail" | "download" | "open";
 export type ResolvedAttachment = {

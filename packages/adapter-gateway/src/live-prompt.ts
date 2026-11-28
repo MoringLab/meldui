@@ -2,8 +2,8 @@
 // The system prompt for Meld Live: UI the model writes like JSX + JavaScript and the renderer
 // evaluates directly. Short on purpose: elements and props are named the way the model already
 // knows them (HTML, React, SVG), so the prompt lists names, not schemas.
-import type { UIKit } from "@engine/kit-spec";
-import { defaultHostPolicy, type HostPolicy } from "@engine/protocol";
+import type { UIKit } from "@meldui/kit-spec";
+import { defaultHostPolicy, type HostPolicy } from "@meldui/protocol";
 
 /** Kit components worth offering next to the elements, with a one-line usage each. */
 const KIT_LINES: Record<string, string> = {

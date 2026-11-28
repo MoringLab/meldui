@@ -1,5 +1,5 @@
 // biome-ignore-all lint/suspicious/noArrayIndexKey: bounded stateless SVG vertices and fixed semantic entries use ordinal positions
-import { createSimulation, formatStat, routePoints, sceneShapes, Ticker } from "@engine/core";
+import { createSimulation, formatStat, routePoints, sceneShapes, Ticker } from "@meldui/core";
 import React, { useEffect, useRef, useState } from "react";
 import { SafeMarkdown } from "./markdown.js";
 import type { ComponentViewProps } from "./renderer.js";

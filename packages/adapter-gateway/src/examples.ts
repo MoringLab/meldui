@@ -1,5 +1,5 @@
-import { AnswerSession, createUIRuntime, describeSurface } from "@engine/core";
-import { type KitExample, KitExampleSchema, type UIKit } from "@engine/kit-spec";
+import { AnswerSession, createUIRuntime, describeSurface } from "@meldui/core";
+import { type KitExample, KitExampleSchema, type UIKit } from "@meldui/kit-spec";
 import type { PromptExample } from "./prompt.js";
 
 export type LoadedExample = KitExample & { tokens: number };

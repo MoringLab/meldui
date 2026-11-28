@@ -1,4 +1,4 @@
-import { type AnswerSession, assertSafeJson, type HostBridge } from "@engine/core";
+import { type AnswerSession, assertSafeJson, type HostBridge } from "@meldui/core";
 import { App, PostMessageTransport } from "@modelcontextprotocol/ext-apps";
 import { AppBridge } from "@modelcontextprotocol/ext-apps/app-bridge";
 /** A standard UI resource backed by the host's prebuilt MeldUI app, not model-provided module URLs. */

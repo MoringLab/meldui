@@ -2,7 +2,7 @@
 
 A private A2UI SDK for React web, React Native/Expo and Flutter. It composes Markdown, interactive surfaces and host media, with three replaceable design kits and local state that survives kit changes. [한국어](README.ko.md).
 
-MeldUI is the project name. Existing `@engine/*` packages, `engine_flutter`, application IDs and wire/catalog identifiers are retained for compatibility.
+MeldUI is the project name and the npm scope is `@meldui/*` (formerly `@engine/*`). `engine_flutter`, application IDs and wire/catalog identifiers are retained for compatibility.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -11,7 +11,7 @@ pnpm schemas
 # Set server-only OMNIROUTE_API_KEY; see .env.example
 pnpm dev
 # Separate business consumer, in another terminal:
-pnpm --filter @engine/reservations start
+pnpm --filter @meldui/reservations start
 ```
 
 Open the [lab](http://127.0.0.1:5173), [30-item Showcase](http://127.0.0.1:5173/showcase.html), or [reservation consumer](http://127.0.0.1:5173/reservation.html). Replay works without a model. Live generation uses local OmniRoute through the loopback server on 8787; credentials stay out of browser/native bundles. The reservation service separately persists to SQLite on 8788.
@@ -19,9 +19,9 @@ Open the [lab](http://127.0.0.1:5173), [30-item Showcase](http://127.0.0.1:5173/
 ## Host integration
 
 ```tsx
-import { AnswerComposer } from '@engine/core';
-import { createUIRuntime, UIProvider, AnswerView } from '@engine/renderer-react';
-import { neutral } from '@engine/kit-neutral';
+import { AnswerComposer } from '@meldui/core';
+import { createUIRuntime, UIProvider, AnswerView } from '@meldui/renderer-react';
+import { neutral } from '@meldui/kit-neutral';
 
 const runtime = createUIRuntime({ onAction: action => yourAgent(action) });
 const answer = new AnswerComposer(runtime, {
@@ -57,7 +57,7 @@ Android demos have separate IDs. Build Expo from `apps/expo-lab/android` and Flu
 ```sh
 pnpm check
 pnpm eval
-pnpm --filter @engine/expo-lab typecheck
+pnpm --filter @meldui/expo-lab typecheck
 # SDK and app, in their respective directories:
 flutter analyze && flutter test
 pnpm exec tsx scripts/package-check.ts

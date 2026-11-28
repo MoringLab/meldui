@@ -1,4 +1,4 @@
-import { CATALOG_ID, PROTOCOL_VERSION } from "@engine/protocol";
+import { CATALOG_ID, PROTOCOL_VERSION } from "@meldui/protocol";
 import { describe, expect, it } from "vitest";
 import { createUIRuntime, evaluateExpression, NDJSONDecoder } from "./index.js";
 

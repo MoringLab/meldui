@@ -1,4 +1,4 @@
-import { AnswerSession, createUIRuntime, HostBridge } from "@engine/core";
+import { AnswerSession, createUIRuntime, HostBridge } from "@meldui/core";
 import { expect, it } from "vitest";
 import { z } from "zod";
 import { acceptCopilotKitActivity, copilotKitTools } from "./index.js";

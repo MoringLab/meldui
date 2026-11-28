@@ -1,7 +1,7 @@
-import type { ContentHost } from "@engine/core";
-import { type NodeSnapshot, resolvePath, type UIRuntime } from "@engine/core";
-import { resolveTypography, type UIKit, validateKit } from "@engine/kit-spec";
-import type { ChildList } from "@engine/protocol";
+import type { ContentHost } from "@meldui/core";
+import { type NodeSnapshot, resolvePath, type UIRuntime } from "@meldui/core";
+import { resolveTypography, type UIKit, validateKit } from "@meldui/kit-spec";
+import type { ChildList } from "@meldui/protocol";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { Picker } from "@react-native-picker/picker";
 import React, {
@@ -78,7 +78,7 @@ import {
   SourceImageView,
 } from "./visuals.js";
 
-export { createUIRuntime } from "@engine/core";
+export { createUIRuntime } from "@meldui/core";
 
 export type NativeViewProps = {
   node: NodeSnapshot;

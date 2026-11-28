@@ -15,7 +15,7 @@ import {
   SNAPSHOT_SCHEMA,
   type SurfaceDeclaration,
   type UIMessage,
-} from "@engine/protocol";
+} from "@meldui/protocol";
 import { assertSafeJson, resolvePath } from "./expression.js";
 import { createUIRuntime, type UIModelEvent, type UIRuntime } from "./index.js";
 import { declarationText } from "./live/tree.js";

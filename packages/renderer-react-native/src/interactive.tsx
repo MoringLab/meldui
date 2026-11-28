@@ -3,9 +3,9 @@
 // quizzes graded in place (QuizSet), and the richer input variants (switch, segmented, chips,
 // compact slider, ring progress). Everything is drawn from the kit's tokens, so each host keeps
 // its own look; state lives in the surface's data model when bound, otherwise in the widget.
-import { keyedRuns } from "@engine/core";
-import type { ResolvedTypography, UIKit } from "@engine/kit-spec";
-import { resolveTypography } from "@engine/kit-spec";
+import { keyedRuns } from "@meldui/core";
+import type { ResolvedTypography, UIKit } from "@meldui/kit-spec";
+import { resolveTypography } from "@meldui/kit-spec";
 import Slider from "@react-native-community/slider";
 import React, {
   Children,

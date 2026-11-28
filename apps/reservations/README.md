@@ -1,6 +1,6 @@
 # Local reservation consumer
 
-Independent business service on loopback 8788, separate from the UI/model server on 8787. Run `pnpm --filter @engine/reservations start`, then open `/reservation.html` in the lab.
+Independent business service on loopback 8788, separate from the UI/model server on 8787. Run `pnpm --filter @meldui/reservations start`, then open `/reservation.html` in the lab.
 
 SQLite WAL stores reservations, per-user idempotency results, one-use confirmations and audit events. Prepare validates the draft and issues a five-minute server nonce. Confirm requires an authenticated host session, CSRF token, matching user, nonce and idempotency key. A UI boolean/AI-generated Confirmation component does not authorize storage. Confirm is transactional; a retry returns the same result, while a reused key with different intent is rejected. Cancellation verifies ownership and is auditable. Persistence survives service restart; sessions are intentionally ephemeral.
 

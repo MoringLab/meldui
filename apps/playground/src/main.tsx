@@ -4,19 +4,19 @@ import {
   readBytes,
   type UIModelEvent,
   type UIRuntime,
-} from "@engine/core";
-import { brand } from "@engine/kit-brand";
-import { editorial } from "@engine/kit-editorial";
-import { neutral } from "@engine/kit-neutral";
-import type { HostPolicy, UserAction } from "@engine/protocol";
-import { AnswerView, createUIRuntime, Icon, UIProvider } from "@engine/renderer-react";
+} from "@meldui/core";
+import { brand } from "@meldui/kit-brand";
+import { editorial } from "@meldui/kit-editorial";
+import { neutral } from "@meldui/kit-neutral";
+import type { HostPolicy, UserAction } from "@meldui/protocol";
+import { AnswerView, createUIRuntime, Icon, UIProvider } from "@meldui/renderer-react";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import fixtures from "../../../fixtures/cases.json";
 import hybridFixtures from "../../../fixtures/hybrid/cases.json";
 import mediaFixtures from "../../../fixtures/media/cases.json";
 import { sampleContent } from "../../../fixtures/media/host";
-import "@engine/renderer-react/styles.css";
+import "@meldui/renderer-react/styles.css";
 import { loadAppResources } from "./app-resources";
 import { brandComponents } from "./brand";
 import "./styles.css";

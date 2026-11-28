@@ -2,7 +2,7 @@
 // Diagrams, picture collections and market widgets, drawn natively. Pictures and market data
 // come from the host (ImageSourceContext, MarketContext): the engine never fetches by itself.
 import { DiagramKind, hasKind } from "./diagrams.js";
-import { resolveTypography } from "@engine/kit-spec";
+import { resolveTypography } from "@meldui/kit-spec";
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   Image,

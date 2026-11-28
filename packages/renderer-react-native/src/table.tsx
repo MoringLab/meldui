@@ -1,4 +1,4 @@
-import { resolveTypography } from "@engine/kit-spec";
+import { resolveTypography } from "@meldui/kit-spec";
 import { createContext, Fragment, memo, type ReactNode, useContext, useState } from "react";
 import {
   Dimensions,

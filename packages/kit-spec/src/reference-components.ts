@@ -1,4 +1,4 @@
-import { componentProps, defineComponent } from "@engine/protocol";
+import { componentProps, defineComponent } from "@meldui/protocol";
 import { z } from "zod";
 /** Small reference schemas, not mandatory components. Hosts supply their own renderers. */
 export const PartInspector = defineComponent({

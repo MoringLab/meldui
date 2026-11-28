@@ -36,9 +36,9 @@ import {
   transformPoint,
   type UIRuntime,
   viewBoxMatrix,
-} from "@engine/core";
-import { type ResolvedTypography, resolveTypography, type UIKit } from "@engine/kit-spec";
-import { componentSchemas } from "@engine/protocol";
+} from "@meldui/core";
+import { type ResolvedTypography, resolveTypography, type UIKit } from "@meldui/kit-spec";
+import { componentSchemas } from "@meldui/protocol";
 import Slider from "@react-native-community/slider";
 import React, {
   cloneElement,

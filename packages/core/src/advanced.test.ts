@@ -1,4 +1,4 @@
-import { MediaDeclarationSchema, SceneNodeSchema } from "@engine/protocol";
+import { MediaDeclarationSchema, SceneNodeSchema } from "@meldui/protocol";
 import { describe, expect, it } from "vitest";
 import { AnswerSession } from "./answer.js";
 import { evaluateExpression, seededRandom } from "./expression.js";

@@ -1,4 +1,4 @@
-# @engine/adapter-copilotkit
+# @meldui/adapter-copilotkit
 
 Optional MeldUI integration; install only in a CopilotKit host. Core does not depend on it.
 

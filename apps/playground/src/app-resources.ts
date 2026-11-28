@@ -1,4 +1,4 @@
-import type { AppResource } from "@engine/renderer-react";
+import type { AppResource } from "@meldui/renderer-react";
 /** The host resolves only its fixed version registry; no model URL becomes a request. */
 export async function loadAppResources(ids: string[], signal: AbortSignal): Promise<AppResource[]> {
   return Promise.all(

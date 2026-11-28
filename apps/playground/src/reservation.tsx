@@ -1,9 +1,9 @@
-import { neutral } from "@engine/kit-neutral";
-import { CATALOG_ID, type Component } from "@engine/protocol";
-import { createUIRuntime, UIProvider, UISurface } from "@engine/renderer-react";
+import { neutral } from "@meldui/kit-neutral";
+import { CATALOG_ID, type Component } from "@meldui/protocol";
+import { createUIRuntime, UIProvider, UISurface } from "@meldui/renderer-react";
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import "@engine/renderer-react/styles.css";
+import "@meldui/renderer-react/styles.css";
 function ReservationApp() {
   const [csrf, setCsrf] = useState(""),
     [status, setStatus] = useState(""),

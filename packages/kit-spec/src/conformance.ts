@@ -1,4 +1,4 @@
-import { COMPONENT_NAMES, PLATFORM_SUPPORT, type Platform } from "@engine/protocol";
+import { COMPONENT_NAMES, PLATFORM_SUPPORT, type Platform } from "@meldui/protocol";
 import { resolveTypography, type ThemeColors, type UIKit } from "./index.js";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;

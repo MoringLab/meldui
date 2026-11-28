@@ -1,5 +1,5 @@
 import { Buffer } from "node:buffer";
-import type { AttachmentRegistry, ModelMessage } from "@engine/core";
+import type { AttachmentRegistry, ModelMessage } from "@meldui/core";
 export type VisionByteResolver = (
   id: string,
   signal?: AbortSignal,

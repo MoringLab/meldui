@@ -45,7 +45,7 @@ class UIKit {
   double get radius => (manifest['tokens']['radius'] as num).toDouble();
   int get motionMs => (manifest['tokens']['motionMs'] as num? ?? 140).toInt();
 
-  /// Concrete typography; mirrors `resolveTypography` in @engine/kit-spec (shared via parity tests).
+  /// Concrete typography; mirrors `resolveTypography` in @meldui/kit-spec (shared via parity tests).
   KitTypography typography({bool ios = false}) {
     final t = Map<String, dynamic>.from(
       manifest['tokens']['typography'] as Map,

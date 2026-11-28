@@ -1,5 +1,5 @@
-import type { AnswerSession } from "@engine/core";
-import type { AnswerBlock } from "@engine/protocol";
+import type { AnswerSession } from "@meldui/core";
+import type { AnswerBlock } from "@meldui/protocol";
 import React, {
   type ReactNode,
   useEffect,

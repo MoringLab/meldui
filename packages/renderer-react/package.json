@@ -1,5 +1,5 @@
 {
-  "name": "@engine/renderer-react",
+  "name": "@meldui/renderer-react",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -26,9 +26,9 @@
   "dependencies": {
     "@a2ui/react": "0.12.0",
     "@a2ui/web_core": "0.12.0",
-    "@engine/core": "workspace:*",
-    "@engine/kit-spec": "workspace:*",
-    "@engine/protocol": "workspace:*",
+    "@meldui/core": "workspace:*",
+    "@meldui/kit-spec": "workspace:*",
+    "@meldui/protocol": "workspace:*",
     "katex": "0.18.2",
     "react-markdown": "10.1.0",
     "rehype-highlight": "7.0.2",

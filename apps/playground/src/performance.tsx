@@ -1,6 +1,6 @@
-import { neutral } from "@engine/kit-neutral";
-import { CATALOG_ID } from "@engine/protocol";
-import { createUIRuntime, UIProvider, UISurface } from "@engine/renderer-react";
+import { neutral } from "@meldui/kit-neutral";
+import { CATALOG_ID } from "@meldui/protocol";
+import { createUIRuntime, UIProvider, UISurface } from "@meldui/renderer-react";
 import React from "react";
 import { createRoot } from "react-dom/client";
 export async function measureFirstFrame() {

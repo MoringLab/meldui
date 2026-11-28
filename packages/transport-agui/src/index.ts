@@ -1,4 +1,4 @@
-import { MessageSchema, type UIMessage, type UserAction } from "@engine/protocol";
+import { MessageSchema, type UIMessage, type UserAction } from "@meldui/protocol";
 
 /** Engine's documented AG-UI CUSTOM binding, not an AG-UI mandatory event. */
 export function toAGUI(message: UIMessage) {
@@ -16,8 +16,8 @@ export function actionContext(action: UserAction) {
   return { description: "A2UI user action", value: JSON.stringify({ version: "v0.9", action }) };
 }
 
-import type { AnswerSession } from "@engine/core";
-import { ControlLineSchema } from "@engine/protocol";
+import type { AnswerSession } from "@meldui/core";
+import { ControlLineSchema } from "@meldui/protocol";
 /** Versioned project binding; TEXT_MESSAGE_CONTENT stays literal Markdown. */
 export function toAGUIControl(control: unknown) {
   return {

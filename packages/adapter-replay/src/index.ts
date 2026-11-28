@@ -1,5 +1,5 @@
-import type { ModelRequest, UIModelAdapter, UIModelEvent } from "@engine/core";
-import type { UIMessage } from "@engine/protocol";
+import type { ModelRequest, UIModelAdapter, UIModelEvent } from "@meldui/core";
+import type { UIMessage } from "@meldui/protocol";
 
 /** Deterministic model substitute for examples, offline CI and host integration. */
 export class ReplayAdapter implements UIModelAdapter {

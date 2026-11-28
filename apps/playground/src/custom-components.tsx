@@ -1,4 +1,4 @@
-import type { ComponentViews } from "@engine/renderer-react";
+import type { ComponentViews } from "@meldui/renderer-react";
 import React from "react";
 export const customComponents: ComponentViews = {
   PartInspector: ({ node, children }) => (

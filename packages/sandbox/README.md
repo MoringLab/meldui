@@ -1,4 +1,4 @@
-# @engine/sandbox
+# @meldui/sandbox
 
 Experimental Node-only Docker provider for isolated generated HTML/app previews. It is separate from the declarative core and is disabled by default. Mobile targets display fallback text.
 
@@ -6,7 +6,7 @@ Experimental Node-only Docker provider for isolated generated HTML/app previews.
 docker build -t engine-sandbox:1.58.2 packages/sandbox
 pnpm sandbox:verify
 # Enable only after the attestation matches this exact image, worker and policy:
-ENGINE_SANDBOX_PROVIDER=docker pnpm --filter @engine/server start
+ENGINE_SANDBOX_PROVIDER=docker pnpm --filter @meldui/server start
 ```
 
 The provider runs a separate Playwright Chromium process as `pwuser`, with Chromium's sandbox enabled, Docker network `none`, read-only filesystem, no capabilities, no-new-privileges, a 128MiB tmpfs, 512MiB memory/swap limit, 0.5 CPU, 96 pids and an external 8s watchdog. Concurrency is two. A narrow vendored seccomp profile permits Chromium user namespaces; neither privileged mode nor `--no-sandbox` is used.

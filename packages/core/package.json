@@ -1,5 +1,5 @@
 {
-  "name": "@engine/core",
+  "name": "@meldui/core",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@a2ui/web_core": "0.12.0",
-    "@engine/protocol": "workspace:*",
+    "@meldui/protocol": "workspace:*",
     "remark-gfm": "4.0.1",
     "remark-math": "6.0.0",
     "remark-parse": "11.0.0",

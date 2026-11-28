@@ -1,4 +1,4 @@
-import { CATALOG_ID } from "@engine/protocol";
+import { CATALOG_ID } from "@meldui/protocol";
 import { describe, expect, it } from "vitest";
 import { compileFormula } from "./formula.js";
 import { createUIRuntime, evaluateExpression } from "./index.js";

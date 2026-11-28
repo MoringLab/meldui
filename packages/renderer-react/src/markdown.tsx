@@ -1,5 +1,5 @@
 // biome-ignore-all lint/suspicious/noArrayIndexKey: append-only Markdown segments retain their order during streaming
-import { attachmentIdFrom, markdownDestination, prepareMarkdown } from "@engine/core";
+import { attachmentIdFrom, markdownDestination, prepareMarkdown } from "@meldui/core";
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";

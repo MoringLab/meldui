@@ -3,8 +3,8 @@
 The built-in `AnswerView` renders GFM, code and math, and routes attachments through `ContentHost`. `Markdown` also works as a catalog component. `AnswerView.markdown` (Flutter `markdown`) and component registries accept a host renderer.
 
 ```tsx
-import { AttachmentRegistry } from '@engine/core';
-import { UIProvider, AnswerView, createUIRuntime } from '@engine/renderer-react';
+import { AttachmentRegistry } from '@meldui/core';
+import { UIProvider, AnswerView, createUIRuntime } from '@meldui/renderer-react';
 
 const attachments = new AttachmentRegistry();
 attachments.attach({ file: { name: 'photo.png', type: 'image/png', size: 2048 },

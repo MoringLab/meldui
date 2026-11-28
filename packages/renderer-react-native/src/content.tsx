@@ -8,8 +8,8 @@ import {
   mediaLayout,
   type ResolvedAttachment,
   resolveAttachment,
-} from "@engine/core";
-import { resolveTypography } from "@engine/kit-spec";
+} from "@meldui/core";
+import { resolveTypography } from "@meldui/kit-spec";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { useVideoPlayer, VideoView } from "expo-video";
 import React, {

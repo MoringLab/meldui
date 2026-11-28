@@ -1,6 +1,6 @@
-import { renderToolResult } from "@engine/adapter-gateway";
-import type { AnswerSession, HostBridge } from "@engine/core";
-import { AnswerView } from "@engine/renderer-react";
+import { renderToolResult } from "@meldui/adapter-gateway";
+import type { AnswerSession, HostBridge } from "@meldui/core";
+import { AnswerView } from "@meldui/renderer-react";
 import React from "react";
 import { z } from "zod";
 /** Pass each descriptor to CopilotKit v2 useFrontendTool. Its schema and handler share HostBridge validation/approval. */

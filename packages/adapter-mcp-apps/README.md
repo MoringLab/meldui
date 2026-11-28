@@ -1,4 +1,4 @@
-# @engine/adapter-mcp-apps
+# @meldui/adapter-mcp-apps
 
 Optional MCP Apps integration using the official `@modelcontextprotocol/ext-apps` SDK.
 

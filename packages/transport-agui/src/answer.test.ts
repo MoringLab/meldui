@@ -1,4 +1,4 @@
-import { AnswerSession, createUIRuntime } from "@engine/core";
+import { AnswerSession, createUIRuntime } from "@meldui/core";
 import { expect, it } from "vitest";
 import { AGUIAnswerBridge, toAGUIControl } from "./index.js";
 

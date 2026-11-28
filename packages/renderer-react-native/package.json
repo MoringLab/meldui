@@ -1,5 +1,5 @@
 {
-  "name": "@engine/renderer-react-native",
+  "name": "@meldui/renderer-react-native",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -23,9 +23,9 @@
     "build": "tsup src/index.ts --format esm --dts --sourcemap --clean"
   },
   "dependencies": {
-    "@engine/core": "workspace:*",
-    "@engine/protocol": "workspace:*",
-    "@engine/kit-spec": "workspace:*"
+    "@meldui/core": "workspace:*",
+    "@meldui/protocol": "workspace:*",
+    "@meldui/kit-spec": "workspace:*"
   },
   "peerDependencies": {
     "react": ">=18 <20",

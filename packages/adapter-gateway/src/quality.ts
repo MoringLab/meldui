@@ -1,10 +1,10 @@
-import { assertSafeJson } from "@engine/core";
+import { assertSafeJson } from "@meldui/core";
 import {
   type ComponentName,
   ControlLineSchema,
   componentSchemas,
   redactContent,
-} from "@engine/protocol";
+} from "@meldui/protocol";
 /** Opt-in framing repair; ordinary JSON examples and unknown protocols remain literal Markdown. */
 export function normalizeAnswerWire(wire: string, enabled = false) {
   const fixes: { rule: string; count: number }[] = [];

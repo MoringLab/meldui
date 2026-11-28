@@ -28,8 +28,8 @@
  * prefix of the same source keeps every id.
  */
 
-import type { Component } from "@engine/protocol";
-import { componentSchemas } from "@engine/protocol";
+import type { Component } from "@meldui/protocol";
+import { componentSchemas } from "@meldui/protocol";
 import { liveText, parseLive } from "./live/tree.js";
 
 /** Where a node starts and ends in the source (the end is set once it is closed). */

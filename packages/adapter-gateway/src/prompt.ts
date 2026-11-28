@@ -1,4 +1,4 @@
-import { availablePatterns, type UIKit } from "@engine/kit-spec";
+import { availablePatterns, type UIKit } from "@meldui/kit-spec";
 import {
   BUILTIN_ICONS,
   buildCatalogSchema,
@@ -7,7 +7,7 @@ import {
   defaultHostPolicy,
   filterCatalog,
   type HostPolicy,
-} from "@engine/protocol";
+} from "@meldui/protocol";
 
 export type PromptExample = {
   /** Markdown before the surface (optional). */

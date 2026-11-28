@@ -10,7 +10,7 @@
  * name (min, max, round, pow, sqrt, format, map, …), data paths (/price, /items/0), template
  * values ($item, $index, $row, $rowIndex, $acc), and bare names as relative paths (done, price).
  */
-import { EXPRESSION_OPS, type Expr } from "@engine/protocol";
+import { EXPRESSION_OPS, type Expr } from "@meldui/protocol";
 
 const OPS = new Set<string>(EXPRESSION_OPS);
 /** Functions that take one list: min(a, b, c) means min of [a, b, c]. */

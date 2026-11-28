@@ -1,4 +1,4 @@
-import { capabilitiesFor } from "@engine/protocol";
+import { capabilitiesFor } from "@meldui/protocol";
 import { describe, expect, it } from "vitest";
 import { GatewayAdapter } from "./index.js";
 import { appPreview, planPresentation, renderToolResult, renderTools } from "./presentation.js";

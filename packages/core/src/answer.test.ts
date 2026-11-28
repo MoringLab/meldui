@@ -1,4 +1,4 @@
-import { CATALOG_ID } from "@engine/protocol";
+import { CATALOG_ID } from "@meldui/protocol";
 import { describe, expect, it } from "vitest";
 import fixtures from "../../../fixtures/cases.json" with { type: "json" };
 import { AnswerDecoder, AnswerSession, migrateSnapshot } from "./answer.js";

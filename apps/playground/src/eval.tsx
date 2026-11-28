@@ -1,15 +1,15 @@
-import { AnswerSession } from "@engine/core";
-import { brand } from "@engine/kit-brand";
-import { editorial } from "@engine/kit-editorial";
-import { neutral } from "@engine/kit-neutral";
-import type { HostPolicy, UserAction } from "@engine/protocol";
+import { AnswerSession } from "@meldui/core";
+import { brand } from "@meldui/kit-brand";
+import { editorial } from "@meldui/kit-editorial";
+import { neutral } from "@meldui/kit-neutral";
+import type { HostPolicy, UserAction } from "@meldui/protocol";
 import {
   AnswerView,
   createUIRuntime,
   MediaContent,
   SafeMarkdown,
   UIProvider,
-} from "@engine/renderer-react";
+} from "@meldui/renderer-react";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import advanced from "../../../fixtures/advanced/cases.json";
@@ -18,7 +18,7 @@ import hybridFixtures from "../../../fixtures/hybrid/cases.json";
 import mediaFixtures from "../../../fixtures/media/cases.json";
 import { sampleContent } from "../../../fixtures/media/host";
 import showcases from "../../../fixtures/showcase/cases.json";
-import "@engine/renderer-react/styles.css";
+import "@meldui/renderer-react/styles.css";
 import { brandComponents } from "./brand";
 
 /**

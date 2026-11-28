@@ -1,11 +1,11 @@
-import { AnswerSession } from "@engine/core";
-import { neutral } from "@engine/kit-neutral";
-import { AnswerView, createUIRuntime, UIProvider, UISurface } from "@engine/renderer-react";
+import { AnswerSession } from "@meldui/core";
+import { neutral } from "@meldui/kit-neutral";
+import { AnswerView, createUIRuntime, UIProvider, UISurface } from "@meldui/renderer-react";
 import React, { useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { sampleContent } from "../../../fixtures/media/host";
 import cases from "../../../fixtures/service/cases.json";
-import "@engine/renderer-react/styles.css";
+import "@meldui/renderer-react/styles.css";
 import "./service.css";
 function Service() {
   const [id, setId] = useState(cases[0].id),

@@ -65,25 +65,25 @@ importers:
 
   apps/expo-lab:
     dependencies:
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@engine/kit-brand':
+      '@meldui/kit-brand':
         specifier: workspace:*
         version: link:../../packages/kits/brand
-      '@engine/kit-editorial':
+      '@meldui/kit-editorial':
         specifier: workspace:*
         version: link:../../packages/kits/editorial
-      '@engine/kit-neutral':
+      '@meldui/kit-neutral':
         specifier: workspace:*
         version: link:../../packages/kits/neutral
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../../packages/kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@engine/renderer-react-native':
+      '@meldui/renderer-react-native':
         specifier: workspace:*
         version: link:../../packages/renderer-react-native
       '@react-native-community/datetimepicker':
@@ -138,28 +138,28 @@ importers:
 
   apps/playground:
     dependencies:
-      '@engine/adapter-gateway':
+      '@meldui/adapter-gateway':
         specifier: workspace:*
         version: link:../../packages/adapter-gateway
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@engine/kit-brand':
+      '@meldui/kit-brand':
         specifier: workspace:*
         version: link:../../packages/kits/brand
-      '@engine/kit-editorial':
+      '@meldui/kit-editorial':
         specifier: workspace:*
         version: link:../../packages/kits/editorial
-      '@engine/kit-neutral':
+      '@meldui/kit-neutral':
         specifier: workspace:*
         version: link:../../packages/kits/neutral
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../../packages/kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@engine/renderer-react':
+      '@meldui/renderer-react':
         specifier: workspace:*
         version: link:../../packages/renderer-react
       react:
@@ -171,37 +171,37 @@ importers:
 
   apps/reservations:
     dependencies:
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
 
   apps/server:
     dependencies:
-      '@engine/adapter-gateway':
+      '@meldui/adapter-gateway':
         specifier: workspace:*
         version: link:../../packages/adapter-gateway
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@engine/kit-brand':
+      '@meldui/kit-brand':
         specifier: workspace:*
         version: link:../../packages/kits/brand
-      '@engine/kit-editorial':
+      '@meldui/kit-editorial':
         specifier: workspace:*
         version: link:../../packages/kits/editorial
-      '@engine/kit-neutral':
+      '@meldui/kit-neutral':
         specifier: workspace:*
         version: link:../../packages/kits/neutral
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../../packages/kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@engine/sandbox':
+      '@meldui/sandbox':
         specifier: workspace:*
         version: link:../../packages/sandbox
       chart.js:
@@ -228,16 +228,16 @@ importers:
       '@copilotkit/react-core':
         specifier: ^1.78.0
         version: 1.78.0(@types/mdast@4.0.4)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(graphql@16.14.2)(micromark-util-types@2.0.3)(micromark@4.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(zod@3.25.76)
-      '@engine/adapter-gateway':
+      '@meldui/adapter-gateway':
         specifier: workspace:*
         version: link:../adapter-gateway
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../core
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
-      '@engine/renderer-react':
+      '@meldui/renderer-react':
         specifier: workspace:*
         version: link:../renderer-react
       react:
@@ -249,13 +249,13 @@ importers:
 
   packages/adapter-gateway:
     dependencies:
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../core
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
       zod:
@@ -264,10 +264,10 @@ importers:
 
   packages/adapter-mcp-apps:
     dependencies:
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../core
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@modelcontextprotocol/ext-apps':
@@ -279,10 +279,10 @@ importers:
 
   packages/adapter-replay:
     dependencies:
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../core
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
 
@@ -291,7 +291,7 @@ importers:
       '@a2ui/web_core':
         specifier: 0.12.0
         version: 0.12.0
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
       remark-gfm:
@@ -319,7 +319,7 @@ importers:
 
   packages/kit-spec:
     dependencies:
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
       zod:
@@ -328,28 +328,28 @@ importers:
 
   packages/kits/brand:
     dependencies:
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../../kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../../protocol
 
   packages/kits/editorial:
     dependencies:
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../../kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../../protocol
 
   packages/kits/neutral:
     dependencies:
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../../kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../../protocol
 
@@ -370,13 +370,13 @@ importers:
       '@a2ui/web_core':
         specifier: 0.12.0
         version: 0.12.0
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../core
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
       hast-util-from-html-isomorphic:
@@ -406,13 +406,13 @@ importers:
 
   packages/renderer-react-native:
     dependencies:
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../core
-      '@engine/kit-spec':
+      '@meldui/kit-spec':
         specifier: workspace:*
         version: link:../kit-spec
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@react-native-community/datetimepicker':
@@ -451,10 +451,10 @@ importers:
 
   packages/transport-agui:
     dependencies:
-      '@engine/core':
+      '@meldui/core':
         specifier: workspace:*
         version: link:../core
-      '@engine/protocol':
+      '@meldui/protocol':
         specifier: workspace:*
         version: link:../protocol
 

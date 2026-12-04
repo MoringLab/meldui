@@ -3153,6 +3153,10 @@ function SvgLabel({ node, env }: { node: El; env: Env }) {
   const base: TS = {
     position: "absolute",
     width: LABEL_BOX,
+    // react-native-web caps every Text at its parent's width (maxWidth 100%): the box would shrink
+    // to the drawing's width while `left` still counts on the full box, so centred and right-aligned
+    // labels landed off the drawing on the web.
+    maxWidth: LABEL_BOX,
     fontSize: font,
     lineHeight,
     color: (typeof props.fill === "string" &&

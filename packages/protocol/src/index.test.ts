@@ -19,6 +19,10 @@ describe("Collection cards", () => {
     ).toBe(true);
     expect(parse([{ image: "https://x.test/a.jpg", title: "A" }]).success).toBe(true);
   });
+  it("takes what kind of thing it is (the prompt's own example uses it)", () => {
+    expect(parse([{ kind: "place", title: "온더테이블", rating: 4.8 }, { kind: "product", title: "B" }]).success).toBe(true);
+    expect(parse([{ kind: "film", title: "A" }]).success).toBe(false);
+  });
   it("refuses an item with neither picture nor title, and a rating past 5", () => {
     expect(parse([{ subtitle: "only a line" }]).success).toBe(false);
     expect(parse([{ title: "A", rating: 7 }]).success).toBe(false);

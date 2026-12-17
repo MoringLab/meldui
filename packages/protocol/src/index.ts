@@ -957,6 +957,8 @@ export const componentSchemas = {
             reviews: z.number().int().min(0).max(1_000_000_000).optional(),
             /** What its detail sheet should cover; more pictures for it. */
             about: z.string().max(400).optional(),
+            /** What it is: a product's sheet covers where to buy it (prices, reviews), a place's its details. */
+            kind: z.enum(["product", "place"]).optional(),
             images: z.array(z.string().min(1).max(2048)).max(8).optional(),
             /** The next step in the detail sheet ({label, ask}: the ask is sent as the user's message), or a tap handler. */
             action: z
